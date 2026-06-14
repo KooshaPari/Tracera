@@ -1,94 +1,82 @@
 # Security Policy
 
-## Threat model (high level)
-
-- [TRAC-API-001] API token forgery and replay: mitigate with JWT validation, claim checks, expiration checks, and signature/audience/issuer enforcement when env vars are configured.
-- [TRAC-API-002] Unauthorized access and privilege escalation: enforce `ApiAuthzMiddleware` plus route scope requirements.
-- [TRAC-API-003] Input abuse/malformed requests: reduce by strict request shape checks and typed request models.
-- [TRAC-ENV-001] Secret leakage: prevent through environment-only secrets and policy for local defaults.
-
 ## Supported Versions
 
-Tracera is in active development. Security fixes are applied to `main` first, and
-then to active releases where applicable.
+Tracera is in active early development. Security fixes are applied to the current
+default branch and the latest released version when releases are available.
 
 ## Reporting a Vulnerability
 
-Do not report suspected security vulnerabilities in public issue threads, discussion
-posts, chat channels, or social media. Use private channels only.
+Please **do not** report suspected security vulnerabilities in public issues,
+discussions, pull requests, chat logs, or social media. Public disclosure prior
+to coordinated mitigation puts every user at risk.
 
-### Private disclosure channels (in priority order)
+### Private Disclosure Channels
 
-1. GitHub Security Advisory (`Security` tab → `Report a vulnerability`).
-2. Contact via repository security or owner contact (`CODEOWNERS` / repo metadata).
-3. Direct private message to a maintainer.
+Report vulnerabilities through any of the following **private** channels, in
+order of preference:
 
-### Required report contents
+1. **GitHub Private Vulnerability Reporting** for this repository
+   (Security tab → "Report a vulnerability").
+2. **Email** the maintainers at the security contact listed in
+   `CODEOWNERS` / repository metadata, with `SECURITY: Tracera` in the subject.
+3. **Direct message** a maintainer through a verified private channel.
 
-- Component, endpoint, workflow, or config path.
-- Proof-of-concept steps.
-- Expected/observed impact.
-- Affected version/commit/environment.
-- Impacted runtime context and mitigations, if known.
+### Required Report Contents
 
-## Runtime controls
+Include as much detail as you can safely share:
 
-The Rust server defaults to loopback (`127.0.0.1:8080`). When
-`TRACERA_BIND_ADDR` is configured to a non-loopback address, startup emits a
-warning; deployments must place the service behind an authenticated TLS
-reverse proxy before exposing it externally. The Rust HTTP layer also caps
-request bodies at 8 MiB and adds `nosniff`, `DENY`, and `no-referrer` response
-headers. The body cap bounds parser memory use without changing JSON contracts.
+- Affected component, crate, endpoint, command, or configuration
+- Steps to reproduce or a minimal proof of concept
+- Expected and observed impact (confidentiality / integrity / availability)
+- Affected versions, commits, tags, or deployment context
+- Any known mitigations, workarounds, or threat-model context
+- Whether you intend to disclose publicly and on what timeline
 
-- All non-probe API requests go through `ApiAuthzMiddleware` in
-  `src/tracertm/api/main.py`.
-- Authentication and claim validation are centralized in `src/tracertm/api/deps.py`.
-- Scope-aware authorization policy is defined in `src/tracertm/api/middleware/authz.py`.
-- Route coverage, controls, and traceability evidence are documented under
-  `docs/governance/policy/`.
+## Coordinated Disclosure Timeline
 
-## Input-validation policy
+Tracera follows a **90-day coordinated disclosure** policy, modeled on
+Google Project Zero and the CN / ISRG coordinated-disclosure guidelines:
 
-- JWT parsing (`Authorization` header) and bound checks are enforced in
-  `src/tracertm/api/deps.py`.
-- Route claim validation checks required claims (`sub`, `exp`) and optional
-  `iss`/`aud` formatting.
-- Request-shape validation is enforced in `ApiAuthzMiddleware`:
-  - path length ceiling
-  - query-length ceiling
-  - control character filtering in request target
-  - request payload hard size cap.
-- Missing constraints in router models are tracked in
-  `docs/governance/policy/coverage_matrix_self_application.md`.
+| Day    | Milestone                                                           |
+|--------|---------------------------------------------------------------------|
+| 0      | Report received via private channel.                                |
+| ≤ 5 bd | Maintainer acknowledgement with a tracking ID and triage owner.     |
+| ≤ 10 bd| Initial status update: severity, scope, reproduction confirmation.  |
+| ≤ 90 d | Target for fix, mitigation, or documented accepted-risk decision.   |
+| Fix    | Patch released in a tagged version and advisory drafted.            |
+| ≤ 90 d | Public disclosure (coordinated with the reporter when feasible).    |
 
-## Secrets-via-environment policy
+If a fix requires more than 90 days, the maintainers will:
 
-Secrets must be provided through environment variables and never checked into source:
+- Notify the reporter of the revised timeline and reasoning.
+- Publish a **CVE** reservation through the relevant CNA (GitHub CNA for the
+  `KooshaPari/Tracera` namespace by default) once a CVE ID is required.
+- Issue a GitHub Security Advisory (`GHSA-xxxx-xxxx-xxxx`) describing the
+  impact, affected versions, patched versions, severity, CVSS score, and
+  credit (when the reporter consents).
+- Coordinate the public advisory with the reporter's preferred disclosure
+  date whenever practical.
 
-- `TRACERA_JWT_SECRET`
-- `TRACERA_JWT_PUBLIC_KEY`
-- `TRACERA_JWT_AUDIENCE`
-- `TRACERA_JWT_ISSUER`
-- `TRACERA_DB_DSN` and any service credentials
+Early disclosure is welcome and appreciated when a fix is already available;
+mutual agreement on a disclosure date is the goal.
 
-Set `TRACERA_JWT_SECRET` and related verification knobs in production before
-exposing authentication-bound endpoints.
+## CVE & Advisory Process
 
-## Rate-limiting plan
+- A **CVE ID** is requested as soon as triage confirms the report is a
+  genuine, reproducible security issue.
+- Tracera maintainers use **GitHub Security Advisories** as the canonical
+  public disclosure surface. The advisory supersedes any earlier informal
+  note.
+- Severity is scored using **CVSS v3.1** and recorded in the advisory.
+- Patched versions are tagged and released via the `release-plz` pipeline;
+  the advisory references the fix commit and the released version.
 
-Current controls: middleware hard limits for request shape/size and header validation.
+## Handling Expectations
 
-Planned phased rollout:
-
-1. Per-route request limit counters and burst caps (in-memory start, then shared store).
-2. Emit `Retry-After`, `X-RateLimit-Limit`, and `X-RateLimit-Remaining` headers.
-3. Add CI contract tests for 429 behavior and abuse-scenario coverage.
-4. Integrate service-level abuse dashboards for incident response.
-
-## Coordinated disclosure timeline
-
-- Acknowledgement within 5 business days.
-- Initial severity/scope update by day 10.
-- Fix or accepted-risk decision by day 90.
-- Public advisory timing coordinated with reporter.
-- If delayed, provide explicit revised timeline and rationale.
+- Maintainers will keep reports confidential, limit access to people needed
+  to investigate and remediate the issue, and credit reporters when
+  requested and appropriate.
+- Reporters are expected to avoid privacy violations, data destruction,
+  service disruption, persistence, lateral movement, and public disclosure
+  before the maintainers have had a reasonable opportunity to respond.

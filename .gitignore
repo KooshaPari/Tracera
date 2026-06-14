@@ -1,29 +1,24 @@
-# Bloat guard (2026-06-28): electron build binaries + caches that bloated .git
-**/app-builder-bin*/
-**/app-builder*
-node_modules/
-dist/
-.cache/
-target/
-*.pack
-.venv/
+# Python test artifacts
+.hypothesis/
 __pycache__/
-.astro/
+*.pyc
+.pytest_cache/
 
-# Local Compose credentials and host overrides (never commit secrets).
-.env.local
-.env.*.local
+# Package manager caches
+default/
+node_modules/
 
-# Release manifests are generated per build/commit and must be archived as CI
-# artifacts, not committed from a developer worktree.
-/release-manifest.json
+# Build artifacts
+frontend/.turbo/
+frontend/**/.turbo/
+frontend/**/dist/
+frontend/**/.next/
+frontend/**/test-results/
+frontend/**/*.tsbuildinfo
+frontend/**/.cache/
+frontend/**/.source/
+frontend/**/next-env.d.ts
+docs/.vitepress/dist/
 
-# Runtime data directory (SQLite DBs, uploaded artifacts). Always local-only.
-/data/
-/data/*
-
-# Node lockfiles + electron-builder output (not committed per repo convention)
-package-lock.json
-frontend/apps/desktop/release/
-frontend/apps/desktop/build/icon.*
-sidecar/go/tracera-sidecar
+# Orphan lock files
+docs/package-lock.json
