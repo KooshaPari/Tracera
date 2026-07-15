@@ -1,4 +1,4 @@
-# Tracera Remediation: Data Layer Hardening (I-Data)
+# Grapheon Remediation: Data Layer Hardening (I-Data)
 
 ## Scope
 

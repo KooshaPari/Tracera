@@ -297,19 +297,62 @@ pub struct BulkIngestionResult {
 // ---------------------------------------------------------------------------
 #[tokio::main]
 async fn main() {
+<<<<<<< Updated upstream:crates/tracera-server/src/main.rs
     tracing_subscriber::fmt()
         .with_env_filter(
             EnvFilter::from_default_env()
                 .add_directive("tracera_server=info".parse().unwrap()),
         )
         .init();
+=======
+    // Initialise structured logging first (before any other subsystem).
+    //
+    // The subscriber is built with layers:
+    //   1. OpenTelemetry layer (optional, env-gated by GRAPHEON_OTEL_ENABLED=1)
+    //      — exports spans via OTLP when enabled, no-op otherwise.
+    //   2. EnvFilter — runtime log-level filtering from RUST_LOG env var.
+    //   3. Fmt layer — human-readable output to stderr.
+    //
+    // IMPORTANT: the OTel provider is initialised before the subscriber
+    // so that the tracer is available to the layer.  `try_init_otel()`
+    // returns a shutdown guard + an optional layer.
+    let (_otel_guard, otel_layer) = otel::try_init_otel();
+
+    let env_filter = EnvFilter::from_default_env()
+        .add_directive("grapheon_server=info".parse().unwrap());
+
+    // Build the subscriber.
+    // NOTE: OpenTelemetryLayer<S,T> only implements Layer<S> when S is a
+    // bare Registry, not a Layered<...>.  Therefore we must apply it first
+    // and only stack EnvFilter + fmt on top.  To avoid branching on types
+    // we use two separate init paths.
+    if let Some(otel_layer) = otel_layer {
+        tracing_subscriber::Registry::default()
+            .with(otel_layer)
+            .with(env_filter)
+            .with(tracing_subscriber::fmt::layer())
+            .init();
+    } else {
+        tracing_subscriber::Registry::default()
+            .with(env_filter)
+            .with(tracing_subscriber::fmt::layer())
+            .init();
+    }
+
+    info!("structured logging initialised with OTel layer");
+>>>>>>> Stashed changes:crates/grapheon-server/src/main.rs
 
     let database_url = env::var("DATABASE_URL").unwrap_or_else(|_| {
         eprintln!(
             "FATAL: DATABASE_URL environment variable is not set.\n\
              Set it to a connection string, e.g.:\n\
+<<<<<<< Updated upstream:crates/tracera-server/src/main.rs
              DATABASE_URL=postgres://user:pass@localhost:5432/tracera\n\
              DATABASE_URL=sqlite:///path/to/tracera.db\n\
+=======
+             DATABASE_URL=postgres://user:pass@localhost:5432/grapheon\n\
+             DATABASE_URL=sqlite:///path/to/grapheon.db\n\
+>>>>>>> Stashed changes:crates/grapheon-server/src/main.rs
              DATABASE_URL=sqlite::memory:"
         );
         std::process::exit(1);
@@ -397,7 +440,7 @@ async fn main() {
         .route("/org-intel/metrics", get(org_metrics))
         .with_state(state);
 
-    let frontend_dist = env::var("TRACERA_FRONTEND_DIST")
+    let frontend_dist = env::var("GRAPHEON_FRONTEND_DIST")
         .map(PathBuf::from)
         .unwrap_or_else(|_| PathBuf::from("frontend/dist"));
     let index_html = frontend_dist.join("index.html");

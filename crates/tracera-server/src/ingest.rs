@@ -106,7 +106,7 @@ impl GitHubConfig {
 pub async fn fetch_github_issues(cfg: &GitHubConfig) -> Result<Vec<NormalisedIssue>, IngestError> {
     // wraps: reqwest 0.13
     let client = reqwest::Client::builder()
-        .user_agent("tracera-ingest/0.1 (github.com/KooshaPari/Tracera)")
+        .user_agent("grapheon-ingest/0.1 (github.com/KooshaPari/Grapheon)")
         .build()
         .map_err(|e| IngestError::Fetch(e.to_string()))?;
 
@@ -201,7 +201,7 @@ impl JiraConfig {
 pub async fn fetch_jira_issues(cfg: &JiraConfig) -> Result<Vec<NormalisedIssue>, IngestError> {
     // wraps: reqwest 0.13
     let client = reqwest::Client::builder()
-        .user_agent("tracera-ingest/0.1 (github.com/KooshaPari/Tracera)")
+        .user_agent("grapheon-ingest/0.1 (github.com/KooshaPari/Grapheon)")
         .build()
         .map_err(|e| IngestError::Fetch(e.to_string()))?;
 

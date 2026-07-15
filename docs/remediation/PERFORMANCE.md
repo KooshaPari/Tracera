@@ -1,4 +1,4 @@
-# Tracera Remediation: Performance (H-Perf) Plan
+# Grapheon Remediation: Performance (H-Perf) Plan
 
 ## Scope
 
@@ -62,7 +62,7 @@ Implementation path for guardrails:
 Add low-friction hooks before deep optimization:
 
 - CPU profiling:
-  - wrap `/api/v1/coverage-matrix` and impact endpoints with optional `tracemalloc` + `cProfile` dumps behind env flag `TRACERA_PROFILE_ROUTES=1`.
+  - wrap `/api/v1/coverage-matrix` and impact endpoints with optional `tracemalloc` + `cProfile` dumps behind env flag `GRAPHEON_PROFILE_ROUTES=1`.
   - write to `./.profiles/<route>-<ts>.json`.
 - Event-loop lag and latency:
   - log `elapsed_ms` for each request in `src/tracertm/api/observability.py`.

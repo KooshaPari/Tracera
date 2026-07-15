@@ -1,14 +1,14 @@
-# Tracera Feature Inventory — Migration Safety Oracle
+# Grapheon Feature Inventory — Migration Safety Oracle
 
 **Generated:** 2026-06-24
 **Purpose:** Authoritative catalog of every capability that has EVER existed across ALL branches and git history. Migrations MUST consult this oracle before dropping any feature.
-**Scope:** Full repo at `E:/Dev/Tracera`. Surveyed via targeted `git log --diff-filter=A/D`, `git ls-tree --name-only -r`, and `git show <ref>:<path>` against historical commit `9e78f48d~1` (the last "fat" main pre-security-fix), `feat/trc013-bulk-tracelink-ingestion`, and current `HEAD` (= `main`).
+**Scope:** Full repo at `E:/Dev/Grapheon`. Surveyed via targeted `git log --diff-filter=A/D`, `git ls-tree --name-only -r`, and `git show <ref>:<path>` against historical commit `9e78f48d~1` (the last "fat" main pre-security-fix), `feat/trc013-bulk-tracelink-ingestion`, and current `HEAD` (= `main`).
 
 ---
 
 ## Legend
 
-- **Type:** `API` (HTTP route) | `CLI` (Typer/cobra subcommand) | `CORE` (Rust public API in `crates/tracera-core`) | `SVC` (Python service layer) | `MODEL` (DB/ORM) | `MODULE` (top-level Python package) | `HANDLER` (legacy handler module) | `MCP` (Model Context Protocol tool) | `WORKFLOW` (Temporal/workflow) | `TUI` (Textual UI)
+- **Type:** `API` (HTTP route) | `CLI` (Typer/cobra subcommand) | `CORE` (Rust public API in `crates/grapheon-core`) | `SVC` (Python service layer) | `MODEL` (DB/ORM) | `MODULE` (top-level Python package) | `HANDLER` (legacy handler module) | `MCP` (Model Context Protocol tool) | `WORKFLOW` (Temporal/workflow) | `TUI` (Textual UI)
 - **Location:** relative path from repo root.
 - **On main?:** `YES` if present in `HEAD`, `NO` if only in history, `STUB` if file exists but contains only a stub/skeleton.
 - **First seen:** commit hash (short) + branch. `(initial)` = present in the very first commit.
@@ -368,9 +368,9 @@ These endpoints lived in router files that were DELETED at `9e78f48ddc4410d91edc
 | `tracertm link check-consistency` | link | `src/tracertm/cli/commands/link.py:85` | YES | 91e2f6b |
 | `tracertm link validate` | link | `src/tracertm/cli/commands/link.py:91` | YES | 91e2f6b |
 | `tracertm link shell_completion` | link | `src/tracertm/cli/commands/link.py:97` | YES | 91e2f6b |
-| `tracera status` | (root) | `cli/src/tracera_cli/main.py:27` | YES (stub) | 91e2f6b |
-| `tracera list_artifacts` | (root) | `cli/src/tracera_cli/main.py:33` | YES (stub) | 91e2f6b |
-| `tracera --version` | (root) | `cli/src/tracera_cli/main.py:15` | YES | 91e2f6b |
+| `grapheon status` | (root) | `cli/src/grapheon_cli/main.py:27` | YES (stub) | 91e2f6b |
+| `grapheon list_artifacts` | (root) | `cli/src/grapheon_cli/main.py:33` | YES (stub) | 91e2f6b |
+| `grapheon --version` | (root) | `cli/src/grapheon_cli/main.py:15` | YES | 91e2f6b |
 
 ### 2b. HISTORICAL — deleted at `4ad704fd` (chore: cleanup agent coordination files)
 
@@ -401,9 +401,9 @@ These endpoints lived in router files that were DELETED at `9e78f48ddc4410d91edc
 
 ---
 
-## 3. CORE CAPABILITIES — `crates/tracera-core` Rust public API
+## 3. CORE CAPABILITIES — `crates/grapheon-core` Rust public API
 
-### 3a. Public modules (in `crates/tracera-core/src/lib.rs`)
+### 3a. Public modules (in `crates/grapheon-core/src/lib.rs`)
 
 | Module | Purpose | On main? | First seen |
 |---|---|---|---|
@@ -426,14 +426,14 @@ These endpoints lived in router files that were DELETED at `9e78f48ddc4410d91edc
 
 | Item | Location | On main? |
 |---|---|---|
-| `build_from_pairs`, `build_matrix`, `classify_cell`, `neighbors` | `crates/tracera-core/src/lib.rs:28` | YES |
-| `Artifact`, `ArtifactKind`, `ArtifactRef`, `BlastNode`, `BuildResult` | `crates/tracera-core/src/lib.rs:28` | YES |
-| `CoverageMatrix`, `CoverageState`, `CORE_TRACE_LINK_TYPES`, `ImpactConfig`, `ImpactReport`, `LinkKind`, `MatrixCell`, `NfrId` | `crates/tracera-core/src/lib.rs:28` | YES |
-| `NEO4J_NODE_LABELS`, `NEO4J_RELATIONSHIP_TYPES`, `Neo4jSchema` | `crates/tracera-core/src/lib.rs:28` | YES |
-| `Requirement`, `RequirementId`, `RequirementStatus` | `crates/tracera-core/src/lib.rs:28` | YES |
-| `TraceLink`, `TraceLinkError`, `TraceLinkType`, `VerificationMethod` | `crates/tracera-core/src/lib.rs:28` | YES |
-| `compute_impact`, `conflicts_only`, `is_core_link_type`, `top_affected` | `crates/tracera-core/src/lib.rs:28` | YES |
-| `added`, `changed`, `removed` (matrix diff) | `crates/tracera-core/src/lib.rs:35` | YES |
+| `build_from_pairs`, `build_matrix`, `classify_cell`, `neighbors` | `crates/grapheon-core/src/lib.rs:28` | YES |
+| `Artifact`, `ArtifactKind`, `ArtifactRef`, `BlastNode`, `BuildResult` | `crates/grapheon-core/src/lib.rs:28` | YES |
+| `CoverageMatrix`, `CoverageState`, `CORE_TRACE_LINK_TYPES`, `ImpactConfig`, `ImpactReport`, `LinkKind`, `MatrixCell`, `NfrId` | `crates/grapheon-core/src/lib.rs:28` | YES |
+| `NEO4J_NODE_LABELS`, `NEO4J_RELATIONSHIP_TYPES`, `Neo4jSchema` | `crates/grapheon-core/src/lib.rs:28` | YES |
+| `Requirement`, `RequirementId`, `RequirementStatus` | `crates/grapheon-core/src/lib.rs:28` | YES |
+| `TraceLink`, `TraceLinkError`, `TraceLinkType`, `VerificationMethod` | `crates/grapheon-core/src/lib.rs:28` | YES |
+| `compute_impact`, `conflicts_only`, `is_core_link_type`, `top_affected` | `crates/grapheon-core/src/lib.rs:28` | YES |
+| `added`, `changed`, `removed` (matrix diff) | `crates/grapheon-core/src/lib.rs:35` | YES |
 
 ### 3c. Historical Rust core modules (deleted at `9e78f48d`)
 
@@ -451,7 +451,7 @@ These endpoints lived in router files that were DELETED at `9e78f48ddc4410d91edc
 |---|---|---|---|
 | `config` | Backend Go service config | YES | initial |
 | `handlers/binder.go` | Shared handler binder (UUID, JSON) | YES | initial |
-| `ml/registry.go` | Ported to Rust as `crates/tracera-core/src/registry.rs` | YES (still in Go; Rust is canonical) | initial |
+| `ml/registry.go` | Ported to Rust as `crates/grapheon-core/src/registry.rs` | YES (still in Go; Rust is canonical) | initial |
 | `observability/otel.go` | OpenTelemetry setup | YES | initial |
 | `services/integration_test_setup.go` | Integration test scaffolding | YES | initial |
 | `services/integration_tests.go` | Cross-service integration tests | YES | initial |
@@ -612,7 +612,7 @@ The `src/tracertm/services/` directory once contained **100+ service modules**. 
 | `tracertm.infrastructure` | Event bus, feature flags, NATS client | initial | `9e78f48d` |
 | `tracertm.logging_config` | Logging | initial | `9e78f48d` |
 | `tracertm.mcp` | Full MCP server, tools, prompts, resources, middleware | initial | `9e78f48d` |
-| `tracertm.ml.model_registry` | ML model registry (replaced by Rust `crates/tracera-core/src/registry.rs`) | initial | `f722822c` |
+| `tracertm.ml.model_registry` | ML model registry (replaced by Rust `crates/grapheon-core/src/registry.rs`) | initial | `f722822c` |
 | `tracertm.observability` | OpenTelemetry instrumentation, tracing, verify_traces, MLflow run logger | initial | `9e78f48d` |
 | `tracertm.preflight` | Startup preflight checks | initial | `9e78f48d` |
 | `tracertm.proto` | Generated gRPC stubs | initial | `9e78f48d` |
@@ -668,7 +668,7 @@ Historical infrastructure (deleted):
 |---|---:|---:|---:|---:|---:|
 | **API endpoints (Python FastAPI)** | 26 registered + 10 unmounted = **36** | **~190** | **~226** | YES (registered) / YES (unmounted) / NO (historical) | **~190** |
 | **API endpoints (Go chi server)** | 13 | 0 | 13 | YES | 0 |
-| **CLI subcommands (Typer + Go-tracera)** | 22 | 20 | 42 | YES / NO | **20** |
+| **CLI subcommands (Typer + Go-grapheon)** | 22 | 20 | 42 | YES / NO | **20** |
 | **Rust core public modules** | 14 | 5 (early drafts, all re-introduced) | 14 unique | YES | 0 (re-introduced) |
 | **Python services** | 1 (`blast_radius_service`) | ~90 | ~91 | YES / NO | **~90** |
 | **Python top-level packages (services/)** | 1 dir (only `blast_radius_service.py` left) | 0 | 1 | YES | n/a |
@@ -678,7 +678,7 @@ Historical infrastructure (deleted):
 | **Repositories** | 0 (file deleted, only stub `__init__.py`) | ~25 | ~25 | NO (stub) | **~25** |
 | **MCP tools** | 0 | ~30 | ~30 | NO | **~30** |
 | **FastAPI routers** | 11 files (5 mounted, 6 unmounted) | ~45 | ~56 | YES / NO | **~45** |
-| **CLI command modules** | 2 (`item`, `link`) + 9 deleted = 2 + 9 + tracera_cli | 9 deleted (`backup`, `design`, `test/*` 7 files) | 11 | YES / NO | **9** |
+| **CLI command modules** | 2 (`item`, `link`) + 9 deleted = 2 + 9 + grapheon_cli | 9 deleted (`backup`, `design`, `test/*` 7 files) | 11 | YES / NO | **9** |
 
 ---
 

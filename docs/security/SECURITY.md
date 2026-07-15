@@ -1,4 +1,4 @@
-# Tracera API Security Policy
+# Grapheon API Security Policy
 
 ## Threat model
 
@@ -11,9 +11,9 @@
 
 ## Secrets via environment
 
-- `TRACERA_JWT_SECRET` must be set for production signature verification.
-- `TRACERA_JWT_AUDIENCE`, `TRACERA_JWT_ISSUER` should be set to force claim binding.
-- `TRACERA_JWT_PUBLIC_KEY` can be used for asymmetric verification paths.
+- `GRAPHEON_JWT_SECRET` must be set for production signature verification.
+- `GRAPHEON_JWT_AUDIENCE`, `GRAPHEON_JWT_ISSUER` should be set to force claim binding.
+- `GRAPHEON_JWT_PUBLIC_KEY` can be used for asymmetric verification paths.
 - DB and service credentials must be injected at runtime only.
 
 ## Input validation checklist

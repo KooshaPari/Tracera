@@ -1,7 +1,7 @@
 # TraceRTM Deployment Guide
 
 > **Recovered June 2026.** Restored from git history (`9e78f48dd^`). Production deployments must supply
-> `TRACERA_JWT_SECRET`, `TRACERA_JWT_AUDIENCE`, and `TRACERA_JWT_ISSUER` (see [`../quickstart.md`](../quickstart.md)).
+> `GRAPHEON_JWT_SECRET`, `GRAPHEON_JWT_AUDIENCE`, and `GRAPHEON_JWT_ISSUER` (see [`../quickstart.md`](../quickstart.md)).
 > The live API exposes 17 mounted business routes under `/api/v1` plus `/health` and `/ready` probes.
 
 **Complete deployment and operations guide for TraceRTM**
@@ -89,9 +89,9 @@ REDIS_URL=redis://host:6379
 LOG_LEVEL=INFO
 API_HOST=0.0.0.0
 API_PORT=8000
-TRACERA_JWT_SECRET=<production-secret>
-TRACERA_JWT_AUDIENCE=tracera-api
-TRACERA_JWT_ISSUER=tracera
+GRAPHEON_JWT_SECRET=<production-secret>
+GRAPHEON_JWT_AUDIENCE=grapheon-api
+GRAPHEON_JWT_ISSUER=grapheon
 ```
 
 ### Database Migrations

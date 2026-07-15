@@ -29,7 +29,7 @@ This doc maps **MCP**, **CLI**, and **API** capabilities in both **offline** and
 ### API
 - **Local API client:** `src/tracertm/api/client.py` (DB-backed)
 - **Remote sync client:** `src/tracertm/api/sync_client.py` (HTTP)
-- **Auth:** Bearer token (JWT; see `TRACERA_JWT_*` env vars)
+- **Auth:** Bearer token (JWT; see `GRAPHEON_JWT_*` env vars)
 - **Mounted HTTP routes (June 2026):** 17 business endpoints under `/api/v1` plus `/health` and `/ready`
   (see [`../API_REFERENCE.md`](../API_REFERENCE.md)); 8 additional contract routes exist in router code but are
   not yet mounted in `src/tracertm/api/main.py`.

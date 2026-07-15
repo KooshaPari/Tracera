@@ -2,7 +2,7 @@
 
 Source of truth: [`docs/FEATURE_INVENTORY.md`](../../FEATURE_INVENTORY.md)
 
-This table is the 24/26 endpoint governance slice used by Tracera hardening audits:
+This table is the 24/26 endpoint governance slice used by Grapheon hardening audits:
 - **24 API business routes**
 - **+2 operational probes** (`/health`, `/ready`) included for runtime governance completeness.
 

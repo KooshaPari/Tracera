@@ -1,4 +1,4 @@
-# Tracera Quickstart
+# Grapheon Quickstart
 
 ## 1) Bootstrap
 
@@ -14,9 +14,9 @@ pip install -r requirements.txt
 ## 2) Configure runtime security inputs
 
 ```bash
-export TRACERA_JWT_SECRET=<production-secret>
-export TRACERA_JWT_AUDIENCE=tracera-api
-export TRACERA_JWT_ISSUER=tracera
+export GRAPHEON_JWT_SECRET=<production-secret>
+export GRAPHEON_JWT_AUDIENCE=grapheon-api
+export GRAPHEON_JWT_ISSUER=grapheon
 ```
 
 ## 3) Start API

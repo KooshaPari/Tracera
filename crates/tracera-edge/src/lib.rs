@@ -3,7 +3,7 @@ use serde::{Deserialize, Serialize};
 use worker::{event, Env, Request, Response, Result, RouteContext, Router};
 
 /// KV binding name declared in wrangler.toml.
-const KV_BINDING: &str = "TRACERA_KV";
+const KV_BINDING: &str = "GRAPHEON_KV";
 
 /// Cache TTL in seconds for the `/org-intel/metrics` endpoint.
 /// Metrics are recomputed at most once per 5 minutes.
@@ -130,7 +130,7 @@ async fn org_metrics(_req: Request, ctx: RouteContext<()>) -> Result<Response> {
     let kv = ctx.env.kv(KV_BINDING).map_err(|e| {
         worker::Error::RustError(format!(
             "KV binding '{KV_BINDING}' is unavailable — check wrangler.toml and run \
-             `wrangler kv namespace create tracera_cache` to provision it: {e}"
+             `wrangler kv namespace create grapheon_cache` to provision it: {e}"
         ))
     })?;
 

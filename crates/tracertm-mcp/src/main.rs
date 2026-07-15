@@ -35,7 +35,7 @@ async fn main() {
             "tools/list" => Some(json!({
                 "tools": [{
                     "name": "get_health",
-                    "description": "Tracera health check",
+                    "description": "Grapheon health check",
                     "inputSchema": { "type": "object", "properties": {} }
                 }]
             })),

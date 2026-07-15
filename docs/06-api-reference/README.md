@@ -4,7 +4,7 @@
 > contract. The legacy `api-documentation.md` / `workflows.md` siblings from the pre-consolidation tree are
 > not restored; use the maintained references below instead.
 
-Complete API documentation for the Tracera HTTP service.
+Complete API documentation for the Grapheon HTTP service.
 
 ## Current contract (June 2026)
 
@@ -36,9 +36,9 @@ Authoritative lists:
 All `/api/v1/*` routes require a bearer JWT unless noted otherwise in the quickstart. Set:
 
 ```bash
-export TRACERA_JWT_SECRET=<production-secret>
-export TRACERA_JWT_AUDIENCE=tracera-api
-export TRACERA_JWT_ISSUER=tracera
+export GRAPHEON_JWT_SECRET=<production-secret>
+export GRAPHEON_JWT_AUDIENCE=grapheon-api
+export GRAPHEON_JWT_ISSUER=grapheon
 ```
 
 ## Related documentation
@@ -50,4 +50,4 @@ export TRACERA_JWT_ISSUER=tracera
 ---
 
 **Last updated**: 2026-06-26 (recovery pass)  
-**Scope**: HTTP API specifications for the thin Tracera service
+**Scope**: HTTP API specifications for the thin Grapheon service

@@ -1,4 +1,4 @@
-# Tracera Remediation: Observability (G-Obs) Additions
+# Grapheon Remediation: Observability (G-Obs) Additions
 
 ## Scope
 
@@ -46,7 +46,7 @@
 +class LoggingMiddleware(BaseHTTPMiddleware):
 +    ...
 @@
-+    app = FastAPI(title="Tracera API", version="0.2.0")
++    app = FastAPI(title="Grapheon API", version="0.2.0")
 +    app.add_middleware(LoggingMiddleware)
 +    app.add_middleware(RequestIdMiddleware)
 @@

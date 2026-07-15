@@ -1,4 +1,4 @@
-/// Pluggable storage abstraction for Tracera server.
+/// Pluggable storage abstraction for Grapheon server.
 ///
 /// Both `PgStore` (Postgres, server/hosted tier) and `SqliteStore`
 /// (SQLite, on-device/per-project tier) implement this trait.

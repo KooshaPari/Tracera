@@ -1,4 +1,4 @@
-# API Reference (Tracera)
+# API Reference (Grapheon)
 
 ## Public operational endpoints
 
