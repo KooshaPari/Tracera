@@ -5,6 +5,17 @@
 **Status:** UNRESOLVED — requires a human-gated **one-time** `--allow-unrelated-histories`
 merge. This document is the executable cheat-sheet.
 
+> **2026-07-25 update (machine-forge):** Strategy 4a executed as a smoke test in
+> `merge/tracera-into-airlock`, then aborted. **The divergence is deeper than
+> file-level conflict**: the tracera branch's `Cargo.toml` declares
+> `repository = "https://github.com/KooshaPari/Tracera"` and a Tracera root
+> package. The branch is a wholesale rename of a separate Tracera repo into
+> the Grapheon tree, not a Grapheon branch. A file-level merge produces a
+> tree that is not Grapheon. **The correct resolution is option (a) below**:
+> extract the persistence work into a substrait of small, PR-scoped cherry-picks
+> landing directly into `airlock-recovery`, not a merge of the whole branch.
+> The pre-tracera-merge safety tag at `a1e22449a` is preserved regardless.
+
 ---
 
 ## 1. Why this branch is special
