@@ -7,13 +7,17 @@
 # Path filtering: only runs jobs for changed languages
 # =============================================================================
 
-name: CI
+name: ci
 
 on:
   push:
     branches: [main, master, develop, "release/**"]
   pull_request:
-    branches: [main, master, develop]
+    branches:
+      - main
+      - master
+      - develop
+      - airlock-recovery/wip/2026-07-15-recovered-545e737-main
   merge_group:
   workflow_dispatch:
 
@@ -33,6 +37,9 @@ jobs:
   detect-changes:
     name: Detect Languages
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
     outputs:
       rust: ${{ steps.filter.outputs.rust }}
       python: ${{ steps.filter.outputs.python }}
@@ -40,8 +47,8 @@ jobs:
       typescript: ${{ steps.filter.outputs.typescript }}
       infra: ${{ steps.filter.outputs.infra }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: dorny/paths-filter@v3
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: dorny/paths-filter@15192bc058cc28a13dbf6cde61f19e18988b7af6 # v3
         id: filter
         with:
           filters: |
@@ -90,11 +97,11 @@ jobs:
     if: needs.detect-changes.outputs.rust == 'true'
     runs-on: blacksmith-2vcpu-ubuntu-2204
     steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: dtolnay/rust-toolchain@4360b52568e2003a75bf9bc1d59f33a8e3fc893c # stable
         with:
           components: clippy, rustfmt
-      - uses: Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@42dc69e1aa15d09112580998cf2ef0119e2e91ae # v2
         with:
           shared-key: rust-lint
       - run: cargo fmt --all -- --check
@@ -106,9 +113,9 @@ jobs:
     if: needs.detect-changes.outputs.rust == 'true'
     runs-on: blacksmith-4vcpu-ubuntu-2204
     steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-      - uses: Swatinem/rust-cache@v2
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: dtolnay/rust-toolchain@4360b52568e2003a75bf9bc1d59f33a8e3fc893c # stable
+      - uses: Swatinem/rust-cache@42dc69e1aa15d09112580998cf2ef0119e2e91ae # v2
         with:
           shared-key: rust-test
       - run: cargo test --all --workspace --verbose
@@ -122,13 +129,13 @@ jobs:
     if: always() && !failure() && !cancelled()
     runs-on: blacksmith-2vcpu-ubuntu-2204
     steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-      - uses: Swatinem/rust-cache@v2
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: dtolnay/rust-toolchain@4360b52568e2003a75bf9bc1d59f33a8e3fc893c # stable
+      - uses: Swatinem/rust-cache@42dc69e1aa15d09112580998cf2ef0119e2e91ae # v2
         with:
           shared-key: rust-build
       - run: cargo build --release --all-targets
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: rust-binaries
           path: target/release/
@@ -141,8 +148,8 @@ jobs:
     if: needs.detect-changes.outputs.python == 'true'
     runs-on: blacksmith-2vcpu-ubuntu-2204
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: astral-sh/setup-uv@e58605a9b6da7c637471fab8847a5e5a6b8df081 # v5
         with:
           version: "latest"
       - run: uv python install 3.12
@@ -160,14 +167,14 @@ jobs:
       matrix:
         python-version: ["3.11", "3.12", "3.13"]
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: astral-sh/setup-uv@e58605a9b6da7c637471fab8847a5e5a6b8df081 # v5
         with:
           version: "latest"
       - run: uv python install ${{ matrix.python-version }}
       - run: uv sync --all-extras
       - run: uv run pytest --cov --cov-report=xml --cov-report=term-missing -v
-      - uses: codecov/codecov-action@v4
+      - uses: codecov/codecov-action@b9fd7d16f6d7d1b5d2bec1a2887e65ceed900238 # v4
         if: matrix.python-version == '3.12'
         with:
           file: coverage.xml
@@ -180,11 +187,11 @@ jobs:
     if: needs.detect-changes.outputs.go == 'true'
     runs-on: blacksmith-2vcpu-ubuntu-2204
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
         with:
           go-version: "stable"
-      - uses: golangci/golangci-lint-action@v6
+      - uses: golangci/golangci-lint-action@55c2c1448f86e01eaae002a5a3a9624417608d84 # v6
         with:
           version: latest
       - run: go vet ./...
@@ -195,12 +202,12 @@ jobs:
     if: needs.detect-changes.outputs.go == 'true'
     runs-on: blacksmith-2vcpu-ubuntu-2204
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
         with:
           go-version: "stable"
       - run: go test -v -race -coverprofile=coverage.out ./...
-      - uses: codecov/codecov-action@v4
+      - uses: codecov/codecov-action@b9fd7d16f6d7d1b5d2bec1a2887e65ceed900238 # v4
         with:
           file: coverage.out
           fail_ci_if_error: false
@@ -212,8 +219,8 @@ jobs:
     if: needs.detect-changes.outputs.typescript == 'true'
     runs-on: blacksmith-2vcpu-ubuntu-2204
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: "22"
           cache: npm
@@ -227,8 +234,8 @@ jobs:
     if: needs.detect-changes.outputs.typescript == 'true'
     runs-on: blacksmith-2vcpu-ubuntu-2204
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: "22"
           cache: npm
@@ -244,9 +251,9 @@ jobs:
     needs: detect-changes
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: Run Trivy vulnerability scanner
-        uses: aquasecurity/trivy-action@master
+        uses: aquasecurity/trivy-action@2736533278103862a861f4a35ebac3e97854d956 # master
         with:
           scan-type: "fs"
           scan-ref: "."
@@ -255,7 +262,7 @@ jobs:
           severity: "CRITICAL,HIGH"
         continue-on-error: true
       - name: Upload Trivy scan results
-        uses: github/codeql-action/upload-sarif@v3
+        uses: github/codeql-action/upload-sarif@c3400c2f38909e0dcf3c3a41f2030a8217be5d3e # v3
         if: always()
         with:
           sarif_file: "trivy-results.sarif"
@@ -267,8 +274,8 @@ jobs:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/dependency-review-action@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/dependency-review-action@2031cfc080254a8a887f58cffee85186f0e49e48 # v4
         with:
           fail-on-severity: high
 
@@ -281,8 +288,8 @@ jobs:
     if: needs.detect-changes.outputs.infra == 'true' || github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: trunk-io/trunk-action@v1
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: trunk-io/trunk-action@04ba50e7658c81db7356da96657e6e77f220bfa3 # v1
 
   # ===========================================================================
   # STAGE 5: Aggregation gate for branch protection
@@ -294,6 +301,7 @@ jobs:
       - detect-changes
       - rust-lint
       - rust-test
+      - rust-build
       - python-lint
       - python-test
       - go-lint
@@ -308,21 +316,55 @@ jobs:
       - name: Check all jobs
         run: |
           # Fail if any required job failed (not skipped)
-          results=("${{ needs.rust-lint.result }}" \
+          results=("${{ needs.detect-changes.result }}" \
+                   "${{ needs.rust-lint.result }}" \
                    "${{ needs.rust-test.result }}" \
+                   "${{ needs.rust-build.result }}" \
                    "${{ needs.python-lint.result }}" \
                    "${{ needs.python-test.result }}" \
                    "${{ needs.go-lint.result }}" \
                    "${{ needs.go-test.result }}" \
                    "${{ needs.typescript-lint.result }}" \
                    "${{ needs.typescript-test.result }}" \
-                   "${{ needs.security-scan.result }}")
-          
+                   "${{ needs.security-scan.result }}" \
+                   "${{ needs.dependency-review.result }}" \
+                   "${{ needs.trunk-check.result }}")
+
           for result in "${results[@]}"; do
             if [[ "$result" == "failure" || "$result" == "cancelled" ]]; then
               echo "❌ Required job failed: $result"
               exit 1
             fi
           done
-          
+
           echo "✅ All required checks passed"
+
+  # Required-status publishers for the protected recovered-default branch.
+  # Both intentionally mirror the complete aggregation gate rather than
+  # rerunning individual jobs. This keeps branch protection from bypassing
+  # security or dependency checks.
+  lint:
+    name: lint
+    if: always()
+    needs: ci
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require CI success
+        run: |
+          if [[ "${{ needs.ci.result }}" != "success" ]]; then
+            echo "CI aggregation did not succeed: ${{ needs.ci.result }}"
+            exit 1
+          fi
+
+  test:
+    name: test
+    if: always()
+    needs: ci
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require CI success
+        run: |
+          if [[ "${{ needs.ci.result }}" != "success" ]]; then
+            echo "CI aggregation did not succeed: ${{ needs.ci.result }}"
+            exit 1
+          fi
