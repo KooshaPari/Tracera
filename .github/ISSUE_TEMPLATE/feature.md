@@ -1,0 +1,8 @@
+---
+name: Feature Request
+about: Suggest a feature
+title: "[Feature]: "
+labels: enhancement
+---
+## Problem
+## Solution
