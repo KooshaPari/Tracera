@@ -2,7 +2,7 @@
 
 - **Status**: Accepted
 - **Date**: 2026-07-13
-- **Deciders**: KooshaPari
+- **Deciders**: <REDACTED>
 - **Domain**: webhook
 - **Subject**: webhook
 

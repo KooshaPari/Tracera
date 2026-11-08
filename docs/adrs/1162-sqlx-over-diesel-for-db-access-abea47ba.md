@@ -2,7 +2,7 @@
 
 - **Status**: Superseded by ADR-00{j-i+1:02d}
 - **Date**: 2026-07-12
-- **Deciders**: KooshaPari
+- **Deciders**: <REDACTED>
 - **Domain**: sql
 - **Subject**: compression
 

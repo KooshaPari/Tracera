@@ -9,7 +9,7 @@
  * Target URL precedence (first wins):
  *   1. TRACERA_URL env var
  *   2. TRACERA_DEV_URL env var
- *   3. Default: https://kooshapari.github.io/Tracera/
+ *   3. Default: https://<REDACTED>.github.io/Tracera/
  *
  * The shell is dumb by design: it does NOT bundle or serve the web UI.
  * It relies on the external deployment. Use TRACERA_URL to override.
@@ -22,7 +22,7 @@ import type { BunRequests, WebviewRequests } from "./rpc";
 // Target URL resolution
 // ---------------------------------------------------------------------------
 
-const DEFAULT_URL = "https://kooshapari.github.io/Tracera/";
+const DEFAULT_URL = "https://<REDACTED>.github.io/Tracera/";
 const APP_VERSION = "0.1.0";
 
 function resolveTargetUrl(): string {

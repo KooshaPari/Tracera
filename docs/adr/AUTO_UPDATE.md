@@ -8,7 +8,7 @@
 Grapheon is distributed as:
 - Rust crate (`cargo install grapheon-server`)
 - Desktop binary (Electron, `dist/`)
-- Docker image (`ghcr.io/kooshapari/grapheon`)
+- Docker image (`ghcr.io/<REDACTED>/grapheon`)
 
 Distribution channels require different update mechanisms.
 

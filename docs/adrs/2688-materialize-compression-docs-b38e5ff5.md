@@ -2,7 +2,7 @@
 
 - **Status**: Accepted
 - **Date**: 2026-07-06
-- **Deciders**: KooshaPari
+- **Deciders**: <REDACTED>
 - **Domain**: docs
 - **Subject**: compression
 

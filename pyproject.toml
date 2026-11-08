@@ -11,7 +11,7 @@ description = "Agent-native, multi-view requirements traceability and project ma
 readme = "README.md"
 requires-python = ">=3.13"
 authors = [
-    { name = "Koosha Pari", email = "koosha@kooshapari.com" },
+    { name = "Koosha Pari", email = "<REDACTED>@<REDACTED>.com" },
 ]
 license = "MIT"
 license-files = ["LICENSE"]

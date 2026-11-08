@@ -1,6 +1,6 @@
 # Wiki: Team
 
-The Grapheon team is: KooshaPari (maintainer), and the broader Phenotype platform team. The team is responsible for the Grapheon codebase, the deployment, the documentation, and the AI-DD pipeline integration. The team is on Slack in `#grapheon`.
+The Grapheon team is: <REDACTED> (maintainer), and the broader Phenotype platform team. The team is responsible for the Grapheon codebase, the deployment, the documentation, and the AI-DD pipeline integration. The team is on Slack in `#grapheon`.
 
 ## See also
 

@@ -2,7 +2,7 @@
 
 - **Status**: Accepted
 - **Date**: 2026-07-04
-- **Deciders**: KooshaPari
+- **Deciders**: <REDACTED>
 - **Domain**: sre
 - **Subject**: caching
 

@@ -2,7 +2,7 @@
 
 - **Status**: Accepted
 - **Date**: 2026-07-11
-- **Deciders**: KooshaPari
+- **Deciders**: <REDACTED>
 - **Domain**: trace
 - **Subject**: quotas
 

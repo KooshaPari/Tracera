@@ -3,7 +3,7 @@
 > This is the **Grapheon** repo. All crates, binaries, launchd plist, and env vars use the Grapheon prefix. The `TRACERA_API_URL` env var is honored as a deprecated alias for `GRAPHEON_API_URL` for back-compat.
 
 ## Working Directory
-`/Users/kooshapari/CodeProjects/Phenotype/repos/Grapheon`
+`/Users/<REDACTED>/CodeProjects/Phenotype/repos/Grapheon`
 
 ## Commands
 

@@ -227,7 +227,7 @@ docker compose -f deploy/selfhost/docker-compose.selfhost.yml down
 docker compose -f deploy/selfhost/docker-compose.selfhost.yml rm -f grapheon-server
 
 # Pull the previous image
-docker pull ghcr.io/kooshapari/grapheon:v0.1.0
+docker pull ghcr.io/<REDACTED>/grapheon:v0.1.0
 
 # Restart with old image
 GRAPHEON_IMAGE_TAG=v0.1.0 docker compose -f deploy/selfhost/docker-compose.selfhost.yml up -d

@@ -2,7 +2,7 @@
 
 - **Status**: Accepted
 - **Date**: 2026-07-07
-- **Deciders**: KooshaPari
+- **Deciders**: <REDACTED>
 - **Domain**: incident
 - **Subject**: migrations
 

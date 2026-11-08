@@ -2,7 +2,7 @@
 
 - **Status**: Accepted
 - **Date**: 2026-07-08
-- **Deciders**: KooshaPari
+- **Deciders**: <REDACTED>
 - **Domain**: secrets
 - **Subject**: rotation
 

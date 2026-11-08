@@ -2,7 +2,7 @@
 
 - **Status**: Superseded by ADR-00{j-i+1:02d}
 - **Date**: 2026-07-07
-- **Deciders**: KooshaPari
+- **Deciders**: <REDACTED>
 - **Domain**: metrics
 - **Subject**: validation
 

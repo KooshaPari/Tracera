@@ -2,7 +2,7 @@
 
 - **Status**: Accepted
 - **Date**: 2026-07-02
-- **Deciders**: KooshaPari
+- **Deciders**: <REDACTED>
 - **Domain**: rpo
 - **Subject**: triggers
 

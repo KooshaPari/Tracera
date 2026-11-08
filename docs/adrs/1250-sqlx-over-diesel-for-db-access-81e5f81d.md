@@ -2,7 +2,7 @@
 
 - **Status**: Accepted
 - **Date**: 2026-07-03
-- **Deciders**: KooshaPari
+- **Deciders**: <REDACTED>
 - **Domain**: streaming
 - **Subject**: profiling
 

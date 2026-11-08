@@ -6,7 +6,7 @@
 Grapheon is a claims-graph store + service. The original name was **Tracera** (renamed to Grapheon on 2026-07-14). The Grapheon server exposes AI-DD endpoints (`/api/v1/coverage-matrix`, `/api/v1/impact`, `/api/v1/confidence`, `/api/v1/governance/spec-check`, `/api/v1/blast-radius`, `/api/v1/trace/forward|reverse/:id`) plus `/health`, `/evidence`, `/sdlc-pm/*`, `/org-intel/*`.
 
 ## Working directory
-`/Users/kooshapari/CodeProjects/Phenotype/repos/Grapheon` (was `Tracera/`)
+`/Users/<REDACTED>/CodeProjects/Phenotype/repos/Grapheon` (was `Tracera/`)
 
 ## Hard rules
 1. **Don't kill processes by name without going through the Process-Safety hooks** — see `~/.local/bin/{kill,pkill,killall}` wrappers + `~/.claude/settings.json` + `~/.codex/config.toml`. Override: `SAFEKILL_OVERRIDE=1 SAFEKILL_CONFIRM=i-know-what-i-am-doing`.

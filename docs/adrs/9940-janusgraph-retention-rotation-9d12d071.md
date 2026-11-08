@@ -2,7 +2,7 @@
 
 - **Status**: Accepted
 - **Date**: 2026-07-12
-- **Deciders**: KooshaPari
+- **Deciders**: <REDACTED>
 - **Domain**: rotation
 - **Subject**: retention
 

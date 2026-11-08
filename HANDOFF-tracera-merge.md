@@ -1,6 +1,6 @@
 # Grapheon — `feat/tracera-persistent-trace-repository` merge handoff
 
-**Repo:** `KooshaPari/Grapheon`
+**Repo:** `<REDACTED>/Grapheon`
 **Generated:** 2026-07-26 (machine-forge)
 **Status:** UNRESOLVED — requires a human-gated **one-time** `--allow-unrelated-histories`
 merge. This document is the executable cheat-sheet.

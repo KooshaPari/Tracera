@@ -2,7 +2,7 @@
 
 - **Status**: Accepted
 - **Date**: 2026-07-08
-- **Deciders**: KooshaPari
+- **Deciders**: <REDACTED>
 - **Domain**: soc2
 - **Subject**: timeout
 

@@ -2,7 +2,7 @@
 
 - **Status**: Accepted
 - **Date**: 2026-07-05
-- **Deciders**: KooshaPari
+- **Deciders**: <REDACTED>
 - **Domain**: incident
 - **Subject**: export
 

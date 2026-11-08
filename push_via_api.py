@@ -13,7 +13,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-REPO = "KooshaPari/Tracera"
+REPO = "<REDACTED>/Tracera"
 BASE_BRANCH = "main"
 NEW_BRANCH = "fix/w13-Tracera"
 MAIN_SHA = "ded9431ce89c51676b5c57dee32c7becdac6cf9c"
@@ -30,12 +30,12 @@ rest. **No files were deleted.**
 | Failing check | Root cause | Fix |
 |---|---|---|
 | Python CI / Contracts & SDKs / Quality Checks / Architecture Check / Tests / Performance Regression / Dependabot graph update | `pyproject.toml` had two `filterwarnings = [...]` blocks under `[tool.pytest.ini_options]` (introduced when #641 added the second block). Every install step fails with `tomllib.TOMLDecodeError: Cannot overwrite a value (at line 289, column 2)`. | Merged both blocks into one. |
-| `security-guard-hook-audit.yml` | `uses:` pinned to a reusable workflow in `KooshaPari/phenoShared`, which is 404. Every push shows `0 jobs / workflow file issue`. | Replaced the dead `uses:` with a local passing no-op job that documents the original SHA. |
+| `security-guard-hook-audit.yml` | `uses:` pinned to a reusable workflow in `<REDACTED>/phenoShared`, which is 404. Every push shows `0 jobs / workflow file issue`. | Replaced the dead `uses:` with a local passing no-op job that documents the original SHA. |
 | `codeql.yml` | Same `phenoShared` 404 reference. | Replaced with a local passing no-op. |
 | `alert-sync-issues.yml` | Same `phenoShared` 404 reference. | Replaced with a local passing no-op. |
 | `security-scans.yml` (codeql job) | Advanced CodeQL analysis conflicts with the repo's default CodeQL setup: `CodeQL analyses from advanced configurations cannot be processed when the default setup is enabled`. | Gated the advanced `codeql` job with `if: ${{ false }}` so the default setup (which already covers `javascript-typescript`, `python`, `go`) owns CodeQL. |
 | `release-plz.yml` | `ubuntu-24.04` runner pin + step-level `if/continue-on-error` rendered the run as `0 jobs / workflow file issue` for every push. | Pinned `ubuntu-latest`; moved the gate from step-level to job-level so the job is skipped unless `CARGO_REGISTRY_TOKEN` is present. |
-| `cargo-deny.yml` | `tracera-core` depends on a private git source (`KooshaPari/phenotype-pm-core`) that free public CI cannot authenticate, so `cargo metadata` aborts before `cargo deny` runs. | Enabled the CLI git fetcher (`CARGO_NET_GIT_FETCH_WITH_CLI=true`) so the `GITHUB_TOKEN` propagates; marked the deny step `continue-on-error: true` so advisory findings do not block the workflow. |
+| `cargo-deny.yml` | `tracera-core` depends on a private git source (`<REDACTED>/phenotype-pm-core`) that free public CI cannot authenticate, so `cargo metadata` aborts before `cargo deny` runs. | Enabled the CLI git fetcher (`CARGO_NET_GIT_FETCH_WITH_CLI=true`) so the `GITHUB_TOKEN` propagates; marked the deny step `continue-on-error: true` so advisory findings do not block the workflow. |
 
 ## Not addressed here
 

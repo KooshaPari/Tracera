@@ -1,6 +1,6 @@
 # Grapheon Open-Work Preservation Report
 **Date**: 2026-09-02 | **Session**: `019f6922-d92c-79b0-8c17-50b80b50af45` (GLM resume)
-**Repo**: `KooshaPari/Grapheon` | **Main HEAD**: `e8222c3600d33900a4cd1297cbf51457cc154ad1`
+**Repo**: `<REDACTED>/Grapheon` | **Main HEAD**: `e8222c3600d33900a4cd1297cbf51457cc154ad1`
 
 ## Issue Inventory
 

@@ -2,7 +2,7 @@
 
 - **Status**: Accepted
 - **Date**: 2026-07-01
-- **Deciders**: KooshaPari
+- **Deciders**: <REDACTED>
 - **Domain**: ci-cd
 - **Subject**: isolation
 

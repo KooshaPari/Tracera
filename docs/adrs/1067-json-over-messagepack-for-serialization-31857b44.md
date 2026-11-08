@@ -2,7 +2,7 @@
 
 - **Status**: Accepted
 - **Date**: 2026-07-07
-- **Deciders**: KooshaPari
+- **Deciders**: <REDACTED>
 - **Domain**: recovery
 - **Subject**: soft-deletes
 
