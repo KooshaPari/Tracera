@@ -20,7 +20,12 @@ stored on iCloud Drive at `off-machine-bundles/20261129/`.
 
 ## What was absorbed, and from which ref
 
-Every file below is byte-identical to the source tree; the source ref is `main` unless stated.
+Absorbed byte-identically from the source tree at ingest; the source ref is `main` unless
+stated. The 22 Markdown files under `docs/` were afterwards reformatted by Prettier 3.6.2
+(the formatter CI runs) in `d3f93dc8d`, so those files differ from the source in whitespace
+and layout only - no absorption content changed, and the byte-identity claim no longer holds
+for them. `HANDOFF-tracera-merge.md` and `open-work-report.md` are among the reformatted
+files.
 
 | Destination                                                                     | Source path                                      | Why kept                                                                                                                                          |
 | ------------------------------------------------------------------------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -31,8 +36,8 @@ Every file below is byte-identical to the source tree; the source ref is `main` 
 | `docs/ops/ROLLBACK.md`                                                          | same                                             | Rollback runbook; Tracera `docs/ops` holds only `TRACEABILITY.json`                                                                               |
 | `docs/security/THREAT_MODEL.md`                                                 | same                                             | Threat model; no equivalent under Tracera `docs/security`                                                                                         |
 | `docs/visual/PROVENANCE.md`, `motion.md`, `typography.md`                       | same                                             | Design-system notes; Tracera has no `docs/visual`                                                                                                 |
-| `clippy.toml`                                                                   | `clippy.toml`                                    | Lint strictness baseline; Tracera had none                                                                                                        |
-| `.github/workflows/python-dependency-integrity.yml`                             | same                                             | Tracera carries `pyproject.toml` + `uv.lock` and had no lockfile-integrity job                                                                    |
+| `clippy.toml`                                                                   | `clippy.toml`                                    | Carried in verbatim, then removed; see exclusions                                                                                                 |
+| `.github/workflows/python-dependency-integrity.yml`                             | same                                             | Carried in verbatim, then removed; see exclusions                                                                                                 |
 | `docs/absorption/grapheon/HANDOFF-tracera-merge.md`                             | root                                             | Records why the 2026-07 Tracera/Grapheon merge diverged and was abandoned; needed context for this absorption                                     |
 | `docs/absorption/grapheon/SG_A_THROUGH_L.md`                                    | root                                             | Soft-goal implementation record (WebGL/graph work)                                                                                                |
 | `docs/absorption/grapheon/open-work-report.md`                                  | `preserve/grapheon/20260901/open-work-report.md` | Archive-time work state: 0 open issues                                                                                                            |
@@ -65,3 +70,5 @@ wired into the workspace (so it cannot break the build). Port them deliberately,
 | `pytest.ini`, `tests/test_smoke.py`                                                                                                                           | Placeholder tests (`assert 1 + 1 == 2`); `pytest.ini` would also re-scope Tracera's `tests/` tree, which is `.cjs`-based                                                        |
 | `.runtime/Data-grapheon/*`                                                                                                                                    | Runtime database artifacts, not source                                                                                                                                          |
 | `*.log`, `*_out.txt`, `*_err.txt`, `t1*.txt`, `push_via_api.py`, `debug_gh.py`, `_run_push.cmd`                                                               | Agent scratch output from the archive push                                                                                                                                      |
+| `clippy.toml`                                                                                                                                                 | Absorbed verbatim, then removed in `d3f93dc8d`: the root clippy config is foreign to Tracera and its typo'd `single-char-binding-name-threshold` is an unknown field clippy rejects as a hard error (exit 101), reddening Rust lint. Removed file was blob-identical to the archive copy, so removal is lossless |
+| `.github/workflows/python-dependency-integrity.yml`                                                                                                            | Absorbed verbatim, then removed in `d3f93dc8d`: its final step imports `mcp`, which is not a Tracera dependency, so the lock check fails deterministically. Removed file was blob-identical to the archive copy                                      |

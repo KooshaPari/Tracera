@@ -217,7 +217,7 @@ Bulk-import issues from GitHub or Jira as traceability artifacts with automatic 
 
 1. **User triggers ingestion** — sends `POST /api/v1/ingest/github` or `POST /api/v1/ingest/jira` with credentials or issue payload.
 2. **Server validates request** — checks auth, parses body.
-3. **Server fetches or receives issues** — if env vars (`GITHUB_TOKEN`/`JIRA_URL`) are set, live-fetches from the API; otherwise uses the `issues` payload.
+3. **Server fetches or receives issues** — live fetch takes precedence when a complete configuration set is present: for GitHub, `GITHUB_TOKEN` plus `GITHUB_REPO`; for Jira, `JIRA_URL`, `JIRA_EMAIL`, `JIRA_API_TOKEN` and `JIRA_PROJECT_KEY` (`FR-INGEST-003`). If the set is incomplete, or no set is configured, the server uses the `issues` payload instead. A complete set whose API is unreachable fails loud rather than silently falling back.
 4. **Server filters issues** — skips issues with missing/empty title.
 5. **Server creates stories** — persists valid issues as `Story` records in the store.
 6. **Server extracts trace-links** — scans issue body for `REQ-NNN` and `SPEC-NNN` patterns; creates `TraceLink` records for each match.

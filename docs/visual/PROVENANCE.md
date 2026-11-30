@@ -2,11 +2,11 @@
 
 ## Brand Assets
 
-| Asset        | Path                       | Type | Origin                  | License     |
-| ------------ | -------------------------- | ---- | ----------------------- | ----------- |
-| Brand icon   | `assets/brand/icon.svg`    | SVG  | Original design         | Proprietary |
-| Favicon      | `assets/brand/favicon.svg` | SVG  | Derived from icon.svg   | Proprietary |
-| Windows icon | `packaging/grapheon.ico`   | ICO  | Converted from icon.svg | Proprietary |
+| Asset        | Path                       | Type | Origin                  | License                                                                                                                                                                                        |
+| ------------ | -------------------------- | ---- | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Brand icon   | `assets/brand/icon.svg`    | SVG  | Original design         | Proprietary                                                                                                                                                                                    |
+| Favicon      | `assets/brand/favicon.svg` | SVG  | Derived from icon.svg   | Proprietary                                                                                                                                                                                    |
+| Windows icon | `packaging/grapheon.ico`   | ICO  | Converted from icon.svg | Proprietary (not included in this checkout; the file was not among the absorbed assets, so no ICO is available here - regenerate it from `assets/brand/icon.svg` if a Windows build needs one) |
 
 ## Color Palette
 

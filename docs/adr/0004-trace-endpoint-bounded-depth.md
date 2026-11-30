@@ -15,10 +15,11 @@ Without a depth bound, both queries become O(|V| + |E|) in the worst case and ca
 
 ## Decision
 
-Expose two endpoints:
+Expose two endpoints (both **POST**, with the depth/limit/cursor values in a JSON request body
+rather than query parameters, matching the live handlers):
 
-- `GET /api/v1/trace/forward/:artifact_id?depth=N&limit=M&cursor=C`
-- `GET /api/v1/trace/reverse/:artifact_id?depth=N&limit=M&cursor=C`
+- `POST /api/v1/trace/forward/:artifact_id` - body `{depth, limit, cursor, links}`
+- `POST /api/v1/trace/reverse/:artifact_id` - body `{depth, limit, cursor, links}`
 
 with the following contract:
 
@@ -28,7 +29,12 @@ with the following contract:
 |  `limit` |     200 |                   1 ≤ limit ≤ 1000 |
 | `cursor` |    null | opaque, returned in next-page link |
 
-**Implementation**: recursive CTE in `grapheon-store` with `LIMIT` injected at the recursive anchor. The CTE uses `WITH RECURSIVE walk(id, kind, depth) AS (SELECT $1, …, 0 UNION ALL SELECT e.to, …, w.depth+1 FROM walk JOIN edges e ON e.from = w.id WHERE w.depth < $depth)`.
+**Implementation**: the plan below is the store-side implementation. The current Tracera server
+answers both routes from the `links` supplied in the request body
+(`handlers::governance::trace_forward` / `trace_reverse`, returning `TraceNeighborsResponse`), so
+the recursive CTE and its cursor pagination are not yet wired to these routes.
+
+The intended store implementation is a recursive CTE in `grapheon-store` with `LIMIT` injected at the recursive anchor. The CTE uses `WITH RECURSIVE walk(id, kind, depth) AS (SELECT $1, …, 0 UNION ALL SELECT e.to, …, w.depth+1 FROM walk JOIN edges e ON e.from = w.id WHERE w.depth < $depth)`.
 
 Pagination is **cursor-based**, not offset-based, to remain stable under graph mutations. The cursor is the base64-encoded `(depth, last_id)` pair.
 

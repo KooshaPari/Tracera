@@ -52,10 +52,14 @@ For a 99.9% SLO over a 30-day window:
 | Budget Remaining | Action                                                                 |
 | ---------------- | ---------------------------------------------------------------------- |
 | > 50%            | Normal operations                                                      |
-| 20–50%           | Reduce deployment velocity; require secondary review for changes       |
-| 5–20%            | Freeze feature deployments; only critical patches and rollbacks        |
-| < 5%             | Incident review required; escalated change approval only               |
+| 20%–50%          | Reduce deployment velocity; require secondary review for changes       |
+| 5%–20%           | Freeze feature deployments; only critical patches and rollbacks        |
+| > 0% and < 5%    | Incident review required; escalated change approval only               |
 | 0% (exhausted)   | Emergency review with platform engineering; SLO redesign may be needed |
+
+Bands are mutually exclusive: 50%, 20% and 5% each fall in exactly one band (the upper one),
+and the `> 0% and < 5%` band deliberately excludes 0% so the exhausted row applies only at exactly
+0%.
 
 ---
 
@@ -78,9 +82,9 @@ For a 99.9% SLO over a 30-day window:
 | **Prometheus / Alertmanager**          | PagerDuty + Slack | PagerDuty + Slack | Slack    | Slack       |
 | **Grafana** (metric thresholds)        | PagerDuty + Slack | PagerDuty + Slack | Slack    | Slack       |
 | **NewRelic / Datadog** (APM)           | PagerDuty + Slack | PagerDuty + Slack | Slack    | Slack       |
-| **OTel Collector** (grapheon-export)   | PagerDuty + Slack | Slack             | Slack    | Slack       |
-| **Cloudflare Workers** (grapheon-edge) | PagerDuty + Slack | Slack             | Slack    | Slack       |
-| **CI/CD** (deploy failures)            | Slack (no page)   | Slack             | Slack    | Slack       |
+| **OTel Collector** (grapheon-export)   | PagerDuty + Slack | PagerDuty + Slack | Slack    | Slack       |
+| **Cloudflare Workers** (grapheon-edge) | PagerDuty + Slack | PagerDuty + Slack | Slack    | Slack       |
+| **CI/CD** (deploy failures)            | PagerDuty + Slack | Slack             | Slack    | Slack       |
 | **Certificate expiry**                 | n/a               | Slack P2          | Slack    | Slack       |
 
 ### Slack Channels
@@ -121,15 +125,19 @@ Owner:   @on-call
 
 ## 5. Runbook Links
 
-| Runbook               | Path                                     | Covers                                              |
-| --------------------- | ---------------------------------------- | --------------------------------------------------- |
-| **Server Down**       | `docs/ops/runbooks/server-down.md`       | grapheon-server crash loop, OOM, DB connection loss |
-| **High Latency**      | `docs/ops/runbooks/high-latency.md`      | p99 spike, slow queries, resource contention        |
-| **Budget Exhaustion** | `docs/ops/runbooks/budget-exhaustion.md` | Error budget at 0%, SLO redesign                    |
-| **Deploy Rollback**   | `docs/ops/ROLLBACK.md`                   | Rolling back a bad deployment                       |
-| **Cert Renewal**      | `docs/ops/runbooks/cert-renewal.md`      | TLS certificate expiry                              |
+| Runbook               | Path                                     | Covers                                              | Status                    |
+| --------------------- | ---------------------------------------- | --------------------------------------------------- | ------------------------- |
+| **Server Down**       | `docs/ops/runbooks/server-down.md`       | grapheon-server crash loop, OOM, DB connection loss | Planned (not yet written) |
+| **High Latency**      | `docs/ops/runbooks/high-latency.md`      | p99 spike, slow queries, resource contention        | Planned (not yet written) |
+| **Budget Exhaustion** | `docs/ops/runbooks/budget-exhaustion.md` | Error budget at 0%, SLO redesign                    | Planned (not yet written) |
+| **Deploy Rollback**   | `docs/ops/ROLLBACK.md`                   | Rolling back a bad deployment                       | Available                 |
+| **Cert Renewal**      | `docs/ops/runbooks/cert-renewal.md`      | TLS certificate expiry                              | Planned (not yet written) |
 
-> **Note**: Runbooks are tracked in `docs/ops/runbooks/`. See [`docs/ops/ROLLBACK.md`](../ops/ROLLBACK.md) for deploy rollback.
+> **Note**: only `docs/ops/ROLLBACK.md` exists in this checkout; `docs/ops/runbooks/` has not been
+> created yet, so the four `Planned` entries are placeholders for procedures still to be written.
+> Until they land, the nearest available guidance is
+> [`docs/ops/ROLLBACK.md`](../ops/ROLLBACK.md) for deploys and the alert payloads in section 4 of
+> this document.
 
 ---
 
