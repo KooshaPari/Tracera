@@ -23,18 +23,18 @@ The 100+ pillar audit (2026-07-07) scored C11 / L117 at **0/3**: there is no doc
 
 ### Current delivery footprint
 
-| Channel | Status | Notes |
-|---------|--------|-------|
-| Web (responsive) | Partial | Dashboard CSS has a single `@media (max-width: 768px)` breakpoint. Not mobile-tested. |
-| PWA manifest | Missing | No `manifest.json`, no service worker, no install prompt. |
-| Desktop (Electron) | ✅ Shipped | Electron window targets macOS; not mobile-capable. |
-| Mobile app (native) | Not started | No iOS/Android code or build infra. |
-| Mobile-web (adaptive) | Not started | No touch-optimised UI, no viewport-aware layout. |
+| Channel               | Status      | Notes                                                                                 |
+| --------------------- | ----------- | ------------------------------------------------------------------------------------- |
+| Web (responsive)      | Partial     | Dashboard CSS has a single `@media (max-width: 768px)` breakpoint. Not mobile-tested. |
+| PWA manifest          | Missing     | No `manifest.json`, no service worker, no install prompt.                             |
+| Desktop (Electron)    | ✅ Shipped  | Electron window targets macOS; not mobile-capable.                                    |
+| Mobile app (native)   | Not started | No iOS/Android code or build infra.                                                   |
+| Mobile-web (adaptive) | Not started | No touch-optimised UI, no viewport-aware layout.                                      |
 
 ### Drivers for a mobile decision
 
 1. **On-call use case:** Operators need to check trace health, alert status, and recent fail rates from a phone.
-2. **Consumption pattern:** The primary interaction with Grapheon is *read* (view dashboards, inspect traces) rather than *write* (configure, deploy). Read-heavy apps benefit significantly from mobile access.
+2. **Consumption pattern:** The primary interaction with Grapheon is _read_ (view dashboards, inspect traces) rather than _write_ (configure, deploy). Read-heavy apps benefit significantly from mobile access.
 3. **Ecosystem pressure:** Competing observability platforms (Datadog, Grafana, Sentry) all have mobile companion apps.
 4. **Pillar audit compliance:** C11 requires a documented mobile position to move from 0/3 → 2/3.
 
@@ -49,12 +49,12 @@ Add a [Progressive Web App](https://web.dev/learn/pwa/) wrapper to the existing 
 **Effort:** M (1-2 sprints)  
 **L117 score:** 2/3
 
-| Pro | Con |
-|-----|-----|
+| Pro                                                 | Con                                                     |
+| --------------------------------------------------- | ------------------------------------------------------- |
 | Zero new codebase — extends existing React+Vite app | No offline-first architecture (requires service worker) |
-| Ships via same CI/CD pipeline | Limited access to native APIs (push, biometrics) |
-| Installable from browser — no app store friction | iOS Safari limits push notification reliability |
-| Can be added incrementally — no rewrite | |
+| Ships via same CI/CD pipeline                       | Limited access to native APIs (push, biometrics)        |
+| Installable from browser — no app store friction    | iOS Safari limits push notification reliability         |
+| Can be added incrementally — no rewrite             |                                                         |
 
 ### Option 2: Native iOS + Android (Stretch goal)
 
@@ -63,12 +63,12 @@ Build two native apps (SwiftUI + Jetpack Compose) that consume the Grapheon API.
 **Effort:** XL (3-6 months)  
 **L117 score:** 3/3
 
-| Pro | Con |
-|-----|-----|
-| Full native UX — gestures, transitions, platform idioms | Two new codebases to maintain |
-| Access to all device APIs (push, biometrics, widgets) | Significant CI/CD investment (Fastlane, TestFlight, Play Console) |
-| Offline-first with Core Data / Room | Requires dedicated mobile engineers |
-| Best performance on low-end devices | App store review delays for urgent patches |
+| Pro                                                     | Con                                                               |
+| ------------------------------------------------------- | ----------------------------------------------------------------- |
+| Full native UX — gestures, transitions, platform idioms | Two new codebases to maintain                                     |
+| Access to all device APIs (push, biometrics, widgets)   | Significant CI/CD investment (Fastlane, TestFlight, Play Console) |
+| Offline-first with Core Data / Room                     | Requires dedicated mobile engineers                               |
+| Best performance on low-end devices                     | App store review delays for urgent patches                        |
 
 ### Option 3: React Native (Compromise)
 
@@ -77,12 +77,12 @@ A shared TypeScript/React codebase that targets iOS + Android.
 **Effort:** L (2-4 months)  
 **L117 score:** 2/3
 
-| Pro | Con |
-|-----|-----|
-| Share types and validation with web frontend | React Native bridge adds complexity |
-| Single codebase for both platforms | Native-feel requires extra work (navigation, gestures) |
-| Large ecosystem + community | Bundle size larger than native |
-| Can share ~40% of web code (API client, types) | Ongoing cost to keep RN upgrades in sync |
+| Pro                                            | Con                                                    |
+| ---------------------------------------------- | ------------------------------------------------------ |
+| Share types and validation with web frontend   | React Native bridge adds complexity                    |
+| Single codebase for both platforms             | Native-feel requires extra work (navigation, gestures) |
+| Large ecosystem + community                    | Bundle size larger than native                         |
+| Can share ~40% of web code (API client, types) | Ongoing cost to keep RN upgrades in sync               |
 
 ### Option 4: Deliberate Desktop-Only
 
@@ -91,11 +91,11 @@ Decide that Grapheon is intentionally a desktop-class tool and document this pos
 **Effort:** S (1 day)  
 **L117 score:** 1/3
 
-| Pro | Con |
-|-----|-----|
-| Zero development cost | Contradicts on-call use case |
+| Pro                               | Con                             |
+| --------------------------------- | ------------------------------- |
+| Zero development cost             | Contradicts on-call use case    |
 | Focuses engineering on core value | Misses mobile-consumption trend |
-| Simplifies testing matrix | Audit score limited to 1/3 |
+| Simplifies testing matrix         | Audit score limited to 1/3      |
 
 ---
 
@@ -143,15 +143,15 @@ Decide that Grapheon is intentionally a desktop-class tool and document this pos
 
 ## Compliance Evidence
 
-| Requirement | Evidence |
-|---|---|
-| PWA manifest | `frontend/apps/web/public/manifest.json` |
-| Service worker | `frontend/apps/web/public/service-worker.js` |
-| Touch targets ≥ 44px | CSS audit against `--t-space-*` tokens |
-| Responsive breakpoints | `@media (max-width: 640px)` in component CSS |
-| Lighthouse PWA audit | CI gate: `lighthouse-ci --preset=pwa` |
-| Offline fallback page | `frontend/apps/web/src/offline.html` |
-| iOS Safe Area support | `viewport-fit=cover` meta tag + `env(safe-area-inset-*)` CSS |
+| Requirement            | Evidence                                                     |
+| ---------------------- | ------------------------------------------------------------ |
+| PWA manifest           | `frontend/apps/web/public/manifest.json`                     |
+| Service worker         | `frontend/apps/web/public/service-worker.js`                 |
+| Touch targets ≥ 44px   | CSS audit against `--t-space-*` tokens                       |
+| Responsive breakpoints | `@media (max-width: 640px)` in component CSS                 |
+| Lighthouse PWA audit   | CI gate: `lighthouse-ci --preset=pwa`                        |
+| Offline fallback page  | `frontend/apps/web/src/offline.html`                         |
+| iOS Safe Area support  | `viewport-fit=cover` meta tag + `env(safe-area-inset-*)` CSS |
 
 ---
 
@@ -164,6 +164,6 @@ Decide that Grapheon is intentionally a desktop-class tool and document this pos
 
 ## Change History
 
-| Date | Change | Author |
-|---|---|---|
+| Date       | Change              | Author            |
+| ---------- | ------------------- | ----------------- |
 | 2026-07-07 | Initial ADR drafted | Audit remediation |

@@ -257,10 +257,10 @@ docker compose exec grapheon-server alembic downgrade -1
 Grapheon uses **Alembic** (Python backend) and **sqlx** (Rust server) for
 database migrations.
 
-| Component | Migration Tool | Forward | Rollback |
-|-----------|---------------|---------|----------|
-| Python SDK / backend | Alembic (`alembic upgrade head`) | `alembic upgrade +1` | `alembic downgrade -1` |
-| Rust server (grapheon-server) | sqlx (compile-time checked) | Rebuild with newer sqlx-data.json | Rebuild with previous version |
+| Component                     | Migration Tool                   | Forward                           | Rollback                      |
+| ----------------------------- | -------------------------------- | --------------------------------- | ----------------------------- |
+| Python SDK / backend          | Alembic (`alembic upgrade head`) | `alembic upgrade +1`              | `alembic downgrade -1`        |
+| Rust server (grapheon-server) | sqlx (compile-time checked)      | Rebuild with newer sqlx-data.json | Rebuild with previous version |
 
 **Critical rule:** Database backrev must always precede code backrev. The
 rollback sequence is:
@@ -281,13 +281,13 @@ See `alembic/README.md` for per-migration upgrade/downgrade procedures.
 
 ### 4.2 API Compatibility
 
-| Component | Backwards Compat | Notes |
-|-----------|-----------------|-------|
-| Rust API (axum) | ✅ Strict — all changes additive | New endpoints don't break old clients |
-| Python SDK | ✅ Strict — version-pinned client | Client negotiates API version via header |
-| Electron desktop | ~ Best-effort | Desktop auto-update checks compatibility |
-| CLI | ✅ Strict | CLI pins API version |
-| MCP server | ❌ Breaking changes possible | MCP tools are versioned; check `--version` |
+| Component        | Backwards Compat                  | Notes                                      |
+| ---------------- | --------------------------------- | ------------------------------------------ |
+| Rust API (axum)  | ✅ Strict — all changes additive  | New endpoints don't break old clients      |
+| Python SDK       | ✅ Strict — version-pinned client | Client negotiates API version via header   |
+| Electron desktop | ~ Best-effort                     | Desktop auto-update checks compatibility   |
+| CLI              | ✅ Strict                         | CLI pins API version                       |
+| MCP server       | ❌ Breaking changes possible      | MCP tools are versioned; check `--version` |
 
 ### 4.3 State / Data Format
 
@@ -335,11 +335,11 @@ Verify every backup immediately after creation:
 
 ### 5.2 Backup Redundancy
 
-| Tier | Storage | Frequency | Retention |
-|------|---------|-----------|-----------|
-| Local | Docker volume / host filesystem | Daily | 7 days |
-| Off-site | S3-compatible object store | After local backup | 30 days |
-| Cold | Glacier / Deep Archive | Weekly | 1 year |
+| Tier     | Storage                         | Frequency          | Retention |
+| -------- | ------------------------------- | ------------------ | --------- |
+| Local    | Docker volume / host filesystem | Daily              | 7 days    |
+| Off-site | S3-compatible object store      | After local backup | 30 days   |
+| Cold     | Glacier / Deep Archive          | Weekly             | 1 year    |
 
 ### 5.3 Pre-Deployment Safety Checks
 
@@ -354,11 +354,11 @@ Before any production deploy:
 
 ### 5.4 Disaster Recovery Objectives
 
-| Metric | Target | Measurement |
-|--------|--------|-------------|
-| Recovery Point Objective (RPO) | ≤ 1 hour | Max data loss from last backup |
-| Recovery Time Objective (RTO) | ≤ 30 minutes | Time from incident to serving traffic |
-| Backup Verification | 100% | Every backup tested before reliance |
+| Metric                         | Target       | Measurement                           |
+| ------------------------------ | ------------ | ------------------------------------- |
+| Recovery Point Objective (RPO) | ≤ 1 hour     | Max data loss from last backup        |
+| Recovery Time Objective (RTO)  | ≤ 30 minutes | Time from incident to serving traffic |
+| Backup Verification            | 100%         | Every backup tested before reliance   |
 
 ---
 
@@ -452,12 +452,12 @@ echo "Total RTO: $((PHASE3_END - START_TIME))s"
 
 ## 7. Emergency Contact & Escalation
 
-| Role | Contact | Escalation Time |
-|------|---------|-----------------|
-| On-call engineer | [Slack #tracera-ops](https://pheno-studio.slack.com) | Immediate |
-| Database admin | [pg-alerts@pheno.studio](mailto:pg-alerts@pheno.studio) | 15 min |
-| Security team | [security@pheno.studio](mailto:security@pheno.studio) | 1 hour |
-| Engineering lead | [eng-lead@pheno.studio](mailto:eng-lead@pheno.studio) | 1 hour |
+| Role             | Contact                                                 | Escalation Time |
+| ---------------- | ------------------------------------------------------- | --------------- |
+| On-call engineer | [Slack #tracera-ops](https://pheno-studio.slack.com)    | Immediate       |
+| Database admin   | [pg-alerts@pheno.studio](mailto:pg-alerts@pheno.studio) | 15 min          |
+| Security team    | [security@pheno.studio](mailto:security@pheno.studio)   | 1 hour          |
+| Engineering lead | [eng-lead@pheno.studio](mailto:eng-lead@pheno.studio)   | 1 hour          |
 
 ### Incident reporting
 
@@ -469,14 +469,14 @@ hours of resolution.
 
 ## Quick Reference Card
 
-| Scenario | Action | Time |
-|----------|--------|------|
-| Bad deploy (still running) | `helm rollback tracera 0 -n tracera` | 2-5 min |
-| Bad deploy (crashed) | `kubectl rollout undo deployment/grapheon-server -n tracera` | 1-3 min |
-| Bad DB migration | `alembic downgrade -1` then rollback code | 5-10 min |
-| Data corruption | Restore from backup (see §1.2 / §1.3) | 10-30 min |
-| Full cluster failure | Re-deploy from Helm + restore from off-site backup | 30-60 min |
-| Accidental deletion | PITR to timestamp before deletion (see §1.2) | 15-45 min |
+| Scenario                   | Action                                                       | Time      |
+| -------------------------- | ------------------------------------------------------------ | --------- |
+| Bad deploy (still running) | `helm rollback tracera 0 -n tracera`                         | 2-5 min   |
+| Bad deploy (crashed)       | `kubectl rollout undo deployment/grapheon-server -n tracera` | 1-3 min   |
+| Bad DB migration           | `alembic downgrade -1` then rollback code                    | 5-10 min  |
+| Data corruption            | Restore from backup (see §1.2 / §1.3)                        | 10-30 min |
+| Full cluster failure       | Re-deploy from Helm + restore from off-site backup           | 30-60 min |
+| Accidental deletion        | PITR to timestamp before deletion (see §1.2)                 | 15-45 min |
 
 ---
 

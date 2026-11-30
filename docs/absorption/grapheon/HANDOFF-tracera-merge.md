@@ -24,10 +24,10 @@ merge. This document is the executable cheat-sheet.
 current Grapheon HEAD**. It was forked from a different base and developed
 in parallel; the two histories share zero commits.
 
-| ref | HEAD sha | height | description |
-|-----|----------|--------|-------------|
-| `airlock-recovery/wip/2026-07-15-recovered-545e737-main` | `a1e22449a` | 3 commits | Canonical airlock-recovery main post Graphite-wave4 recovery |
-| `feat/tracera-persistent-trace-repository` | `e1f905693` | 597 commits | Persistent trace repo work — full Tracera stack (axum server, tracera-edge Worker, MCP, audit, alembic) — diverged from a different ancestry |
+| ref                                                      | HEAD sha    | height      | description                                                                                                                                  |
+| -------------------------------------------------------- | ----------- | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `airlock-recovery/wip/2026-07-15-recovered-545e737-main` | `a1e22449a` | 3 commits   | Canonical airlock-recovery main post Graphite-wave4 recovery                                                                                 |
+| `feat/tracera-persistent-trace-repository`               | `e1f905693` | 597 commits | Persistent trace repo work — full Tracera stack (axum server, tracera-edge Worker, MCP, audit, alembic) — diverged from a different ancestry |
 
 Confirmed by `git merge-base airlock-recovery/...-main feat/tracera-...`
 returning **empty** (no shared ancestor).

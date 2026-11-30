@@ -55,12 +55,12 @@ CREATE INDEX idx_iterations_run ON iterations(run_id);
 
 ## Migration triggers (when to switch away from SQLite)
 
-| Trigger | Action |
-|---------|--------|
-| Claim count > 50,000 | Switch backend to Neo4j (`grapheon-neo4j` crate, ADR-0010) |
-| Write throughput > 100/s sustained | Switch backend to Postgres |
-| P99 read latency > 500ms | Switch backend to Neo4j (or Postgres with proper indexing) |
-| Cross-region replication required | Switch to CockroachDB or Spanner |
+| Trigger                            | Action                                                     |
+| ---------------------------------- | ---------------------------------------------------------- |
+| Claim count > 50,000               | Switch backend to Neo4j (`grapheon-neo4j` crate, ADR-0010) |
+| Write throughput > 100/s sustained | Switch backend to Postgres                                 |
+| P99 read latency > 500ms           | Switch backend to Neo4j (or Postgres with proper indexing) |
+| Cross-region replication required  | Switch to CockroachDB or Spanner                           |
 
 These triggers are monitored by the `metrics.rs` module and emitted as alerts (see `docs/observability/ALERTING.md`).
 
@@ -73,19 +73,20 @@ These triggers are monitored by the `metrics.rs` module and emitted as alerts (s
 - **Migration path is real** — `grapheon-neo4j` and `grapheon-postgres` crates implement the same `GraphStore` trait; the route handler doesn't care.
 
 Negative:
+
 - **Single-writer per process** — fine because launchd runs exactly one server.
 - **No multi-region replication** — if we need that, switch to CockroachDB.
 - **SQLite library version is a build-time concern** — we pin to a tested minimum (3.39+).
 
 ## Performance (current)
 
-| Operation | p50 | p99 |
-|-----------|----:|----:|
-| Insert claim | 0.3ms | 1.2ms |
-| Insert evidence | 0.4ms | 1.5ms |
-| Forward trace (depth 3, 50k claims) | 14ms | 31ms |
-| Coverage matrix (5 intents, 50k claims) | 110ms | 280ms |
-| Full-text search (claim.text LIKE '%x%') | 18ms | 45ms |
+| Operation                                |   p50 |   p99 |
+| ---------------------------------------- | ----: | ----: |
+| Insert claim                             | 0.3ms | 1.2ms |
+| Insert evidence                          | 0.4ms | 1.5ms |
+| Forward trace (depth 3, 50k claims)      |  14ms |  31ms |
+| Coverage matrix (5 intents, 50k claims)  | 110ms | 280ms |
+| Full-text search (claim.text LIKE '%x%') |  18ms |  45ms |
 
 ## Alternatives
 

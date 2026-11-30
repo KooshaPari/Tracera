@@ -6,6 +6,7 @@
 ## Context
 
 Grapheon is distributed as:
+
 - Rust crate (`cargo install grapheon-server`)
 - Desktop binary (Electron, `dist/`)
 - Docker image (`ghcr.io/<REDACTED>/grapheon`)

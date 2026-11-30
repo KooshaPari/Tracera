@@ -10,6 +10,7 @@ each with a trigger condition and the source code that satisfies it.
 **Trigger**: claim count >50k OR perf ceiling hit
 
 **What was built**:
+
 - `Quadtree` class with capacity-8 subdivision at depth 8
 - `layout()` deterministic ring + repel algorithm (no d3 dep)
 - WebGL rendering with 2D canvas fallback
@@ -25,6 +26,7 @@ each with a trigger condition and the source code that satisfies it.
 **Trigger**: claim count >50k
 
 **What was built**:
+
 - `Neo4jStore` implementing the `GraphStore` trait
 - Schema constraints on (Claim.id), (Evidence.id), (Intent.id)
 - Forward trace via Cypher pattern `(n)-[*1..N]->(m)`
@@ -39,6 +41,7 @@ each with a trigger condition and the source code that satisfies it.
 **Trigger**: ≥2 consumers exist
 
 **What was built**:
+
 - `NatsBus` with `publish()` and `subscribe_all()` API
 - `GrapheonEvent` envelope (intent/claim/evidence + metadata + ts_ms)
 - Subject prefix `grapheon.<kind>` for routing
@@ -54,6 +57,7 @@ consumer (e.g. `grapheon webhook` for a Slack notifier).
 **Trigger**: trace replay blobs >1MB
 
 **What was built**:
+
 - `BlobStore` async trait with `put` / `get`
 - `S3Blob` (MinIO / S3 backend via `s3` crate)
 - `LocalBlob` (FS fallback for dev)
@@ -69,6 +73,7 @@ the server with `BLOB_STORE=minio://minio:minio123@127.0.0.1:9000`.
 **Trigger**: non-Rust consumer appears
 
 **What was built**:
+
 - `Client` struct with `Health`, `ListIntents`, `ForwardTrace`, `ReverseTrace`
 - JSON over HTTP (works against the existing `/api/v1/*` surface)
 - gRPC scaffold in `grapheon-bindings/go/grpc/` (proto stub ready)

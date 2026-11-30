@@ -8,12 +8,12 @@ This document describes the primary user journeys through the Grapheon system. E
 
 Captures structured trace-links from agentic and LLM workflows as they execute, building a persistent audit ledger.
 
-| Attribute | Detail |
-|-----------|--------|
-| **Goal** | Automatically record trace-links between requirements, implementation artifacts, tests, and evidence during agent/LLM execution |
-| **Primary Actor** | AI Agent / LLM Workflow (non-human, e.g. Codex, Forge, Claude Code) |
-| **Secondary Actors** | Developer (configures observability), Grapheon Server (persists trace-links) |
-| **Preconditions** | Grapheon server running (`grapheon-server`); agent configured with API endpoint and credentials; database initialized |
+| Attribute            | Detail                                                                                                                          |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| **Goal**             | Automatically record trace-links between requirements, implementation artifacts, tests, and evidence during agent/LLM execution |
+| **Primary Actor**    | AI Agent / LLM Workflow (non-human, e.g. Codex, Forge, Claude Code)                                                             |
+| **Secondary Actors** | Developer (configures observability), Grapheon Server (persists trace-links)                                                    |
+| **Preconditions**    | Grapheon server running (`grapheon-server`); agent configured with API endpoint and credentials; database initialized           |
 
 ### Steps
 
@@ -31,12 +31,12 @@ Captures structured trace-links from agentic and LLM workflows as they execute, 
 
 ### Failure Modes
 
-| Failure | Impact | Mitigation |
-|---------|--------|------------|
-| Server unreachable | Evidence lost for that execution | Agent retries with backoff; buffer evidence in-memory |
-| Invalid payload shape | 400 Bad Request | Agent validates payload before sending |
-| Auth failure | 401 Unauthorized | Rotate credentials; configure JWT properly |
-| Database write failure | 500 Internal Server Error | Server logs error; operator monitors health endpoint |
+| Failure                | Impact                           | Mitigation                                            |
+| ---------------------- | -------------------------------- | ----------------------------------------------------- |
+| Server unreachable     | Evidence lost for that execution | Agent retries with backoff; buffer evidence in-memory |
+| Invalid payload shape  | 400 Bad Request                  | Agent validates payload before sending                |
+| Auth failure           | 401 Unauthorized                 | Rotate credentials; configure JWT properly            |
+| Database write failure | 500 Internal Server Error        | Server logs error; operator monitors health endpoint  |
 
 ---
 
@@ -44,12 +44,12 @@ Captures structured trace-links from agentic and LLM workflows as they execute, 
 
 A developer or auditor explores the trace-link graph to understand coverage, impact, and gaps.
 
-| Attribute | Detail |
-|-----------|--------|
-| **Goal** | Browse, query, and analyze trace-links between artifacts to assess coverage and identify gaps |
-| **Primary Actor** | Developer / QA Engineer / Auditor |
-| **Secondary Actors** | Grapheon Server (serves data), Dashboard UI (visualizes) |
-| **Preconditions** | Trace-links have been ingested; server is running |
+| Attribute            | Detail                                                                                        |
+| -------------------- | --------------------------------------------------------------------------------------------- |
+| **Goal**             | Browse, query, and analyze trace-links between artifacts to assess coverage and identify gaps |
+| **Primary Actor**    | Developer / QA Engineer / Auditor                                                             |
+| **Secondary Actors** | Grapheon Server (serves data), Dashboard UI (visualizes)                                      |
+| **Preconditions**    | Trace-links have been ingested; server is running                                             |
 
 ### Steps
 
@@ -72,12 +72,12 @@ A developer or auditor explores the trace-link graph to understand coverage, imp
 
 ### Failure Modes
 
-| Failure | Impact | Mitigation |
-|---------|--------|------------|
-| Dashboard can't reach API | Shows error banner | Check `VITE_API_BASE` env var; verify server is running |
-| Coverage matrix is empty | No trace-links exist yet | Ingest evidence first; check data pipeline |
-| Impact analysis times out | Large graph traversal | Reduce max-depth; paginate results |
-| Auth token expired | 401 on API calls | Renew JWT; check `GRAPHEON_JWT_SECRET` configuration |
+| Failure                   | Impact                   | Mitigation                                              |
+| ------------------------- | ------------------------ | ------------------------------------------------------- |
+| Dashboard can't reach API | Shows error banner       | Check `VITE_API_BASE` env var; verify server is running |
+| Coverage matrix is empty  | No trace-links exist yet | Ingest evidence first; check data pipeline              |
+| Impact analysis times out | Large graph traversal    | Reduce max-depth; paginate results                      |
+| Auth token expired        | 401 on API calls         | Renew JWT; check `GRAPHEON_JWT_SECRET` configuration    |
 
 ---
 
@@ -85,12 +85,12 @@ A developer or auditor explores the trace-link graph to understand coverage, imp
 
 An MCP client (e.g., Claude Desktop, Codex, Forge) connects to the Grapheon MCP server for tool-based traceability operations.
 
-| Attribute | Detail |
-|-----------|--------|
-| **Goal** | Provide MCP tools for agents to query trace-links, check health, and manage traceability from within their runtime |
-| **Primary Actor** | MCP Client (Claude Desktop, Codex CLI, Forge agent) |
-| **Secondary Actors** | MCP Server (`grapheon-mcp`), Grapheon backend |
-| **Preconditions** | `grapheon-mcp` binary is running in stdio/SSE mode; client is configured to connect |
+| Attribute            | Detail                                                                                                             |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| **Goal**             | Provide MCP tools for agents to query trace-links, check health, and manage traceability from within their runtime |
+| **Primary Actor**    | MCP Client (Claude Desktop, Codex CLI, Forge agent)                                                                |
+| **Secondary Actors** | MCP Server (`grapheon-mcp`), Grapheon backend                                                                      |
+| **Preconditions**    | `grapheon-mcp` binary is running in stdio/SSE mode; client is configured to connect                                |
 
 ### Steps
 
@@ -109,12 +109,12 @@ An MCP client (e.g., Claude Desktop, Codex, Forge) connects to the Grapheon MCP 
 
 ### Failure Modes
 
-| Failure | Impact | Mitigation |
-|---------|--------|------------|
-| MCP server not running | Client cannot connect | Ensure `grapheon-mcp` is started; check stdio transport |
-| Invalid JSON-RPC payload | Server ignores malformed messages | Validate request format before sending |
-| Unknown tool called | `isError: true` response | Update client tool list after `tools/list` |
-| Content-Length framing error | Desync on stdio | Use compliant MCP SDK on client side |
+| Failure                      | Impact                            | Mitigation                                              |
+| ---------------------------- | --------------------------------- | ------------------------------------------------------- |
+| MCP server not running       | Client cannot connect             | Ensure `grapheon-mcp` is started; check stdio transport |
+| Invalid JSON-RPC payload     | Server ignores malformed messages | Validate request format before sending                  |
+| Unknown tool called          | `isError: true` response          | Update client tool list after `tools/list`              |
+| Content-Length framing error | Desync on stdio                   | Use compliant MCP SDK on client side                    |
 
 ---
 
@@ -122,12 +122,12 @@ An MCP client (e.g., Claude Desktop, Codex, Forge) connects to the Grapheon MCP 
 
 An operator or developer uses the CLI to manage items, links, and projects without a running server.
 
-| Attribute | Detail |
-|-----------|--------|
-| **Goal** | Create, read, update, and delete traceability items and links from the command line |
-| **Primary Actor** | Developer / DevOps Engineer |
-| **Secondary Actors** | Local SQLite database (state storage) |
-| **Preconditions** | Python SDK installed; `tracertm` CLI available; SQLite database initialized |
+| Attribute            | Detail                                                                              |
+| -------------------- | ----------------------------------------------------------------------------------- |
+| **Goal**             | Create, read, update, and delete traceability items and links from the command line |
+| **Primary Actor**    | Developer / DevOps Engineer                                                         |
+| **Secondary Actors** | Local SQLite database (state storage)                                               |
+| **Preconditions**    | Python SDK installed; `tracertm` CLI available; SQLite database initialized         |
 
 ### Steps
 
@@ -150,12 +150,12 @@ An operator or developer uses the CLI to manage items, links, and projects witho
 
 ### Failure Modes
 
-| Failure | Impact | Mitigation |
-|---------|--------|------------|
-| Database path incorrect | Cannot initialize | Verify path and permissions |
-| Missing required fields | CLI validation error | Use `--help` to check required flags |
+| Failure                          | Impact                          | Mitigation                            |
+| -------------------------------- | ------------------------------- | ------------------------------------- |
+| Database path incorrect          | Cannot initialize               | Verify path and permissions           |
+| Missing required fields          | CLI validation error            | Use `--help` to check required flags  |
 | Link references nonexistent item | Consistency check reports error | Re-check item IDs; create items first |
-| Export file not writeable | Export fails | Check filesystem permissions |
+| Export file not writeable        | Export fails                    | Check filesystem permissions          |
 
 ---
 
@@ -163,12 +163,12 @@ An operator or developer uses the CLI to manage items, links, and projects witho
 
 A team lead or operator monitors system health, sprint progress, team metrics, and evidence coverage through the web dashboard.
 
-| Attribute | Detail |
-|-----------|--------|
-| **Goal** | Get a real-time overview of system health, traceability coverage, and team activity |
-| **Primary Actor** | Team Lead / Engineering Manager / SRE |
-| **Secondary Actors** | Dashboard Web App (React SPA), Grapheon Server (API backend) |
-| **Preconditions** | Grapheon server running; frontend built and deployed; data ingested |
+| Attribute            | Detail                                                                              |
+| -------------------- | ----------------------------------------------------------------------------------- |
+| **Goal**             | Get a real-time overview of system health, traceability coverage, and team activity |
+| **Primary Actor**    | Team Lead / Engineering Manager / SRE                                               |
+| **Secondary Actors** | Dashboard Web App (React SPA), Grapheon Server (API backend)                        |
+| **Preconditions**    | Grapheon server running; frontend built and deployed; data ingested                 |
 
 ### Steps
 
@@ -193,12 +193,12 @@ A team lead or operator monitors system health, sprint progress, team metrics, a
 
 ### Failure Modes
 
-| Failure | Impact | Mitigation |
-|---------|--------|------------|
-| API server down | Error banner shown; data stale | Restart server; check `GRAPHEON_BIND_ADDR` |
-| CORS misconfiguration | Browser blocks API requests | Ensure server serves CORS headers for the dashboard origin |
-| Empty database | "No teams/sprints configured" empty states | Seeding needed; ingest data first |
-| Slow API response | Loading spinner persists | Check database performance; reduce data volume |
+| Failure               | Impact                                     | Mitigation                                                 |
+| --------------------- | ------------------------------------------ | ---------------------------------------------------------- |
+| API server down       | Error banner shown; data stale             | Restart server; check `GRAPHEON_BIND_ADDR`                 |
+| CORS misconfiguration | Browser blocks API requests                | Ensure server serves CORS headers for the dashboard origin |
+| Empty database        | "No teams/sprints configured" empty states | Seeding needed; ingest data first                          |
+| Slow API response     | Loading spinner persists                   | Check database performance; reduce data volume             |
 
 ---
 
@@ -206,12 +206,12 @@ A team lead or operator monitors system health, sprint progress, team metrics, a
 
 Bulk-import issues from GitHub or Jira as traceability artifacts with automatic trace-link creation from requirement references.
 
-| Attribute | Detail |
-|-----------|--------|
-| **Goal** | Import external issue tracking data and automatically create trace-links from `REQ-NNN` / `SPEC-NNN` references in issue bodies |
-| **Primary Actor** | CI/CD Pipeline / Developer |
-| **Secondary Actors** | GitHub API / Jira API (live fetch), Grapheon Server (persistence) |
-| **Preconditions** | Server running; external API credentials configured (or payload supplied) |
+| Attribute            | Detail                                                                                                                          |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| **Goal**             | Import external issue tracking data and automatically create trace-links from `REQ-NNN` / `SPEC-NNN` references in issue bodies |
+| **Primary Actor**    | CI/CD Pipeline / Developer                                                                                                      |
+| **Secondary Actors** | GitHub API / Jira API (live fetch), Grapheon Server (persistence)                                                               |
+| **Preconditions**    | Server running; external API credentials configured (or payload supplied)                                                       |
 
 ### Steps
 
@@ -234,9 +234,9 @@ Bulk-import issues from GitHub or Jira as traceability artifacts with automatic 
 
 ### Failure Modes
 
-| Failure | Impact | Mitigation |
-|---------|--------|------------|
-| No source configured | 422 Unprocessable Entity | Set env vars or supply `issues[]` in body |
-| GitHub API unreachable | 502 Bad Gateway | Check network; verify GITHUB_TOKEN |
-| Malformed issue data | Issue skipped with logged error | Validate data format before sending |
-| Database insert failure | Partial import with errors in response | Check database connectivity; retry |
+| Failure                 | Impact                                 | Mitigation                                |
+| ----------------------- | -------------------------------------- | ----------------------------------------- |
+| No source configured    | 422 Unprocessable Entity               | Set env vars or supply `issues[]` in body |
+| GitHub API unreachable  | 502 Bad Gateway                        | Check network; verify GITHUB_TOKEN        |
+| Malformed issue data    | Issue skipped with logged error        | Validate data format before sending       |
+| Database insert failure | Partial import with errors in response | Check database connectivity; retry        |

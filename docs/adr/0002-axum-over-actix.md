@@ -54,6 +54,7 @@ axum::serve(listener, app).await?;
 - **`.into_make_service()` for shared-state** — clean DI without globals.
 
 Negative:
+
 - **Some boilerplate for middleware** — slightly more verbose than Actix's `App::wrap(...)`.
 - **Hyper's runtime** — we're committed to tokio (no glommio/tokio-uring exploration for now).
 

@@ -2,19 +2,19 @@
 
 ## Brand Assets
 
-| Asset | Path | Type | Origin | License |
-|-------|------|------|--------|---------|
-| Brand icon | `assets/brand/icon.svg` | SVG | Original design | Proprietary |
-| Favicon | `assets/brand/favicon.svg` | SVG | Derived from icon.svg | Proprietary |
-| Windows icon | `packaging/grapheon.ico` | ICO | Converted from icon.svg | Proprietary |
+| Asset        | Path                       | Type | Origin                  | License     |
+| ------------ | -------------------------- | ---- | ----------------------- | ----------- |
+| Brand icon   | `assets/brand/icon.svg`    | SVG  | Original design         | Proprietary |
+| Favicon      | `assets/brand/favicon.svg` | SVG  | Derived from icon.svg   | Proprietary |
+| Windows icon | `packaging/grapheon.ico`   | ICO  | Converted from icon.svg | Proprietary |
 
 ## Color Palette
 
-| Token | Hex | Usage |
-|-------|-----|-------|
-| --navy | #1a2332 | Background / primary dark |
-| --teal | #00bcd4 | Accent / interactive elements |
-| --indigo | #3f51b5 | Secondary accent |
+| Token    | Hex     | Usage                         |
+| -------- | ------- | ----------------------------- |
+| --navy   | #1a2332 | Background / primary dark     |
+| --teal   | #00bcd4 | Accent / interactive elements |
+| --indigo | #3f51b5 | Secondary accent              |
 
 ## Typography
 

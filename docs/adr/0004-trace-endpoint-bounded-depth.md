@@ -22,11 +22,11 @@ Expose two endpoints:
 
 with the following contract:
 
-| Field | Default | Bound |
-|------:|--------:|------:|
-| `depth` | 3 | 1 ≤ depth ≤ 10 (server-side clamp) |
-| `limit` | 200 | 1 ≤ limit ≤ 1000 |
-| `cursor` | null | opaque, returned in next-page link |
+|    Field | Default |                              Bound |
+| -------: | ------: | ---------------------------------: |
+|  `depth` |       3 | 1 ≤ depth ≤ 10 (server-side clamp) |
+|  `limit` |     200 |                   1 ≤ limit ≤ 1000 |
+| `cursor` |    null | opaque, returned in next-page link |
 
 **Implementation**: recursive CTE in `grapheon-store` with `LIMIT` injected at the recursive anchor. The CTE uses `WITH RECURSIVE walk(id, kind, depth) AS (SELECT $1, …, 0 UNION ALL SELECT e.to, …, w.depth+1 FROM walk JOIN edges e ON e.from = w.id WHERE w.depth < $depth)`.
 
@@ -37,12 +37,10 @@ Response schema:
 ```json
 {
   "items": [
-    { "id": "CLAIM-001",  "kind": "claim",     "depth": 0 },
-    { "id": "EVID-001",  "kind": "evidence",  "depth": 1 }
+    { "id": "CLAIM-001", "kind": "claim", "depth": 0 },
+    { "id": "EVID-001", "kind": "evidence", "depth": 1 }
   ],
-  "edges": [
-    { "from": "CLAIM-001", "to": "EVID-001",  "kind": "has_evidence" }
-  ],
+  "edges": [{ "from": "CLAIM-001", "to": "EVID-001", "kind": "has_evidence" }],
   "truncated": false,
   "depth_used": 3,
   "next_cursor": null
@@ -56,17 +54,18 @@ Response schema:
 - **Pagination built-in**: 1000-row hard cap per page; clients page through.
 
 Negative:
+
 - **No predicate-based termination** (e.g., "stop at first Test"). Will be a separate endpoint if/when needed.
 - **No edge-kind filter** (e.g., "only has_evidence edges"). Can be added as a query param later.
 
 ## Performance (benchmarked on 50k-claim synthetic graph)
 
-| depth | nodes returned | p50 | p99 |
-|------:|---------------:|----:|----:|
-| 1 | 5 | 8ms | 12ms |
-| 3 | 47 | 14ms | 31ms |
-| 5 | 312 | 38ms | 89ms |
-| 10 | 4 127 | 240ms | 780ms |
+| depth | nodes returned |   p50 |   p99 |
+| ----: | -------------: | ----: | ----: |
+|     1 |              5 |   8ms |  12ms |
+|     3 |             47 |  14ms |  31ms |
+|     5 |            312 |  38ms |  89ms |
+|    10 |          4 127 | 240ms | 780ms |
 
 Load test: 1000 RPS at depth=3 — p99 < 50ms.
 

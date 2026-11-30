@@ -13,6 +13,7 @@ We need a Rust SQL toolkit for the claims-graph store. The two real candidates a
 3. **SeaORM 1.x** — built on sqlx, ORM-style entities, good DX, more abstraction.
 
 The claims graph has the following data patterns:
+
 - `intent` table — write-once, read-many. ~10k rows.
 - `claim` table — write-when-asserted, read-when-traversed. ~50k-500k rows in our operating range.
 - `evidence` table — write-once, read-many, indexed by `(claim_id, kind)`. ~200k-2M rows.
@@ -20,12 +21,14 @@ The claims graph has the following data patterns:
 - `iteration` table — write-once, read-many. ~5k rows (one per eval run).
 
 The hot path is **forward/reverse trace** at depths 3-5, which is a recursive CTE on `claim_evidence` + a JOIN to `evidence`. On 50k claims + 200k evidence, the query plan is:
+
 - BFS via recursive CTE (Postgres) OR with-recursive (SQLite)
 - 2-3 second p99 with seq scan; 50-200ms with proper indexes
 
 ## Decision
 
 Use **sqlx 0.7+** with the following choices:
+
 - `query!` / `query_as!` macros for compile-time SQL verification (offline mode via `sqlx prepare`)
 - `runtime-checked` mode in production (for the macro-free hot path)
 - `PgPool` / `SqlitePool` behind a `GraphStore` trait so we can swap backends
@@ -49,7 +52,7 @@ impl GraphStore for SqliteStore {
         .await?;
         Ok(())
     }
-    
+
     async fn forward_trace(&self, from: &str, depth: usize) -> Result<Vec<String>> {
         let rows = sqlx::query!(
             "WITH RECURSIVE walk(id, depth) AS (
@@ -77,12 +80,14 @@ impl GraphStore for SqliteStore {
 - **No schema generation** — you write your own migrations, which is explicit but more code.
 
 Negative:
+
 - **Async + sqlx + macros** — sometimes the type inference for query results can be opaque.
 - **No `#[derive(FromRow)]`** — manual From impls needed, or `query_as!` macro.
 
 ## When to use Diesel
 
 If we needed:
+
 - Synchronous (non-async) handlers
 - A schema-first migration workflow (Diesel CLI generates structs from .sql)
 - A more conservative ecosystem with stricter API stability

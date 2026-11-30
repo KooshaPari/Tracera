@@ -6,6 +6,7 @@
 ## Context
 
 Desktop builds of Grapheon must be signed to:
+
 1. Prevent tampering (supply-chain integrity)
 2. Pass OS security checks (Gatekeeper on macOS, SmartScreen on Windows)
 3. Enable auto-updates (signature verification)
@@ -40,11 +41,11 @@ Desktop builds of Grapheon must be signed to:
 
 ## Key Management
 
-| Key | Location | Rotation |
-|-----|----------|----------|
-| Apple Developer ID cert | GitHub secret + YubiKey (backup) | Annual |
-| Windows code signing cert | GitHub secret + YubiKey (backup) | Annual |
-| Tauri updater private key | `~/.grapheon/updater-key.pem` | Per-release if compromised |
+| Key                       | Location                         | Rotation                   |
+| ------------------------- | -------------------------------- | -------------------------- |
+| Apple Developer ID cert   | GitHub secret + YubiKey (backup) | Annual                     |
+| Windows code signing cert | GitHub secret + YubiKey (backup) | Annual                     |
+| Tauri updater private key | `~/.grapheon/updater-key.pem`    | Per-release if compromised |
 
 ## Open Items
 
