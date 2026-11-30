@@ -77,8 +77,15 @@ other ref:
 
 ### 3.3 Code (191 non-docs paths, 21.2 MB)
 
-Extracted **162 of 191** paths into `docs/absorbed/grapheon/code/` (1.1 MB), preserving original
-paths. The 29 excluded paths and why:
+Packed **159 of 191** paths into `docs/absorbed/grapheon/code.tar.gz` (212,480 bytes gzipped,
+sha256 `f0b7c4642738fac245a3c0ab65fc13e60f020947745d2b6a1ababd4f553f2380`), at original paths, with
+`code/INDEX.tsv` carrying `sha256`, bytes and path for every member.
+
+Why packed, not checked out: the payload is a near-copy of Tracera's own `crates/`, `src/` and
+`frontend/`. Checked out as live source it put SonarCloud **new-code duplication at 26.3%** (gate
+<= 3%) and pulled 44k predecessor lines into CodeQL/Trunk scope. As a single archive the content is
+still byte-verified (INDEX.tsv) and diffable, without pretending to be live source. The 32 excluded
+paths and why:
 
 | Excluded | Reason |
 |---|---|
@@ -139,7 +146,8 @@ Genuine code recovered (worth-keeping list):
 | `refs/absorbed/grapheon/*` on `origin` | 10 refs, SHAs match source exactly |
 | unique paths per non-main ref vs `main` | 1 (captured) |
 | `git fsck --lost-found` on mirror | empty (no dangling objects) |
-| worktree content committed | see PR on `absorb/grapheon` |
+| worktree content committed | `docs/absorbed/grapheon/{docs,code.tar.gz,code/INDEX.tsv,registry}` + manifest |
+| tarball integrity | `code/INDEX.tsv` sha256 per member; 159 members |
 
 ## 6. Deletion gate
 
