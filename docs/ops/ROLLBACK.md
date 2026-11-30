@@ -205,16 +205,23 @@ helm upgrade tracera deploy/kubernetes/ \
 
 ## 3. Docker Compose Rollback
 
-### 3.1 Image Tag Rollback
+### 3.1 Source Version Rollback
+
+The self-hosted Compose file carries no application image tag to revert:
+`tracera-server` runs `cargo run --release -p tracera-server` from the repository mounted at
+`/workspace`, and the only images are the pinned upstream bases `rust:1.82-bookworm` and
+`caddy:2.8-alpine`. There is no `GRAPHEON_IMAGE_TAG`. Version selection is done by checking out
+the previous git revision in the workspace the stack mounts:
 
 ```bash
 # Stop current stack
 docker compose -f deploy/selfhost/docker-compose.selfhost.yml down
 
-# Revert image tag in .env or docker-compose.yml
-# Change GRAPHEON_IMAGE_TAG=latest to GRAPHEON_IMAGE_TAG=v0.1.0
-# (or override inline)
-GRAPHEON_IMAGE_TAG=v0.1.0 docker compose -f deploy/selfhost/docker-compose.selfhost.yml up -d
+# Select the previous release in the mounted workspace (repo root is ../.. from deploy/selfhost)
+git -C ../.. checkout v0.1.0
+
+# Rebuild and restart against that source
+docker compose -f deploy/selfhost/docker-compose.selfhost.yml up -d --build
 ```
 
 ### 3.2 Full Clean Restart
@@ -223,14 +230,12 @@ GRAPHEON_IMAGE_TAG=v0.1.0 docker compose -f deploy/selfhost/docker-compose.selfh
 # Full teardown (preserves volumes)
 docker compose -f deploy/selfhost/docker-compose.selfhost.yml down
 
-# Remove only the app containers, keep volumes
-docker compose -f deploy/selfhost/docker-compose.selfhost.yml rm -f grapheon-server
+# Remove only the app container, keep volumes
+docker compose -f deploy/selfhost/docker-compose.selfhost.yml rm -f tracera-server
 
-# Pull the previous image
-docker pull ghcr.io/<REDACTED>/grapheon:v0.1.0
-
-# Restart with old image
-GRAPHEON_IMAGE_TAG=v0.1.0 docker compose -f deploy/selfhost/docker-compose.selfhost.yml up -d
+# Select the previous release in the mounted workspace, then restart against it
+git -C ../.. checkout v0.1.0
+docker compose -f deploy/selfhost/docker-compose.selfhost.yml up -d --build
 ```
 
 ### 3.3 Production Docker Compose Rollback (docker-compose.yml)
@@ -277,7 +282,11 @@ newer schema. Use the **expand-contract pattern** for zero-downtime:
 - **Migrate phase:** Backfill and switch reads.
 - **Contract phase:** Remove old columns (after old code is retired).
 
-See `alembic/README.md` for per-migration upgrade/downgrade procedures.
+Per-migration upgrade/downgrade commands are documented in
+[`docs/04-guides/DEPLOYMENT_GUIDE.md`](../04-guides/DEPLOYMENT_GUIDE.md) (§Database Migrations,
+`alembic upgrade head` / `alembic downgrade -1`). Note that `alembic/` currently ships only
+`env.py` with no `versions/` directory, so no per-migration downgrade script exists in this tree:
+a migration that must be reversible needs a `downgrade()` added before it is applied.
 
 ### 4.2 API Compatibility
 
@@ -469,14 +478,14 @@ hours of resolution.
 
 ## Quick Reference Card
 
-| Scenario                   | Action                                                       | Time      |
-| -------------------------- | ------------------------------------------------------------ | --------- |
-| Bad deploy (still running) | `helm rollback tracera 0 -n tracera`                         | 2-5 min   |
-| Bad deploy (crashed)       | `kubectl rollout undo deployment/grapheon-server -n tracera` | 1-3 min   |
-| Bad DB migration           | `alembic downgrade -1` then rollback code                    | 5-10 min  |
-| Data corruption            | Restore from backup (see §1.2 / §1.3)                        | 10-30 min |
-| Full cluster failure       | Re-deploy from Helm + restore from off-site backup           | 30-60 min |
-| Accidental deletion        | PITR to timestamp before deletion (see §1.2)                 | 15-45 min |
+| Scenario                   | Action                                                                                                                                                  | Time      |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| Bad deploy (still running) | `helm rollback tracera 0 -n tracera`                                                                                                                    | 2-5 min   |
+| Bad deploy (crashed)       | `kubectl -n tracera rollout undo deployment/$(kubectl -n tracera get deploy -l app.kubernetes.io/name=tracera -o jsonpath='{.items[0].metadata.name}')` | 1-3 min   |
+| Bad DB migration           | `alembic downgrade -1` then rollback code                                                                                                               | 5-10 min  |
+| Data corruption            | Restore from backup (see §1.2 / §1.3)                                                                                                                   | 10-30 min |
+| Full cluster failure       | Re-deploy from Helm + restore from off-site backup                                                                                                      | 30-60 min |
+| Accidental deletion        | PITR to timestamp before deletion (see §1.2)                                                                                                            | 15-45 min |
 
 ---
 

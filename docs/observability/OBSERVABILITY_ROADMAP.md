@@ -21,7 +21,7 @@
 | L48    | Alerting routing              | 1/3       | Strategy document exists; Alertmanager config not deployed          |
 | L49    | Dashboard coverage            | 1/3       | Grafana dashboard stubs exist; no published dashboards              |
 | L50    | Chaos / load testing          | 2/3       | Load test framework seeded (tests/chaos/basic_chaos.rs); k6 pending |
-|        | **C05 Total**                 | **12/27** | **44% D (→ target 72% C)**                                          |
+|        | **C05 Total**                 | **12/27** | **44% D (→ target 81% B, 22/27)**                                   |
 
 ### Scoring Rubric
 

@@ -99,7 +99,13 @@ The diff against airlock-recovery main is enormous (`80,529 files changed, 2,683
 
 ## 4. The merge procedure (human-gated)
 
-### 4a. Recommended: introduce a merge branch with a marker commit
+> **Historical (superseded).** This section records the 2026-07 whole-branch merge attempt, which
+> diverged and was abandoned; the current path is the per-path absorption recorded in
+> [`README.md`](./README.md). None of 4a-4c is an operating procedure: 4a was the recommended
+> branch-merge path at the time, and 4b/4c are alternatives that were considered and not taken.
+> They are kept only as context for why the branch merge failed.
+
+### 4a. Historical: merge branch with a marker commit (superseded, not recommended)
 
 ```bash
 # 0. Safety net.  Tag the current airlock-recovery HEAD so we can

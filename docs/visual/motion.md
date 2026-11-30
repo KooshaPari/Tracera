@@ -23,13 +23,13 @@
 
 ## Easing
 
-| Token           | Curve            | Usage                     |
-| --------------- | ---------------- | ------------------------- |
-| `--ease-linear` | `0, 0, 1, 1`     | Color / opacity only      |
-| `--ease-in`     | `0.4, 0, 1, 1`   | Enter (rarely used alone) |
-| `--ease-out`    | `0, 0, 0.2, 1`   | Exit — standard           |
-| `--ease-in-out` | `0.4, 0, 0.2, 1` | Emphasis transitions      |
-| `--ease-bounce` | Custom spring    | Celebratory / playful     |
+| Token           | Curve            | Usage                                             |
+| --------------- | ---------------- | ------------------------------------------------- |
+| `--ease-linear` | `0, 0, 1, 1`     | Color / opacity only                              |
+| `--ease-in`     | `0.4, 0, 1, 1`   | Exit — accelerates away (standard for dismissals) |
+| `--ease-out`    | `0, 0, 0.2, 1`   | Enter — decelerates in (standard)                 |
+| `--ease-in-out` | `0.4, 0, 0.2, 1` | Emphasis transitions                              |
+| `--ease-bounce` | Custom spring    | Celebratory / playful                             |
 
 ## CSS Custom Properties
 
@@ -53,16 +53,16 @@
 
 ## Component Motion Specs
 
-| Component       | Trigger    | Animation               | Duration | Easing      |
-| --------------- | ---------- | ----------------------- | -------- | ----------- |
-| Button hover    | :hover     | Background color        | 100ms    | ease-out    |
-| Modal open      | trigger    | Opacity + scale(0.95→1) | 200ms    | ease-out    |
-| Modal close     | close      | Opacity + scale(1→0.95) | 150ms    | ease-in     |
-| Page transition | route      | Fade + slide(0, -8px)   | 300ms    | ease-out    |
-| Toast enter     | dispatch   | Slide in from right     | 200ms    | ease-out    |
-| Toast exit      | dismiss    | Opacity fade            | 150ms    | ease-in     |
-| Skeleton pulse  | loading    | Opacity 0.3↔1.0        | 1500ms   | ease-in-out |
-| Success check   | completion | Scale pulse + color     | 400ms    | ease-out    |
+| Component       | Trigger    | Animation               | Duration | Easing               |
+| --------------- | ---------- | ----------------------- | -------- | -------------------- |
+| Button hover    | :hover     | Background color        | 100ms    | `var(--ease-out)`    |
+| Modal open      | trigger    | Opacity + scale(0.95→1) | 200ms    | `var(--ease-out)`    |
+| Modal close     | close      | Opacity + scale(1→0.95) | 150ms    | `var(--ease-in)`     |
+| Page transition | route      | Fade + slide(0, -8px)   | 300ms    | `var(--ease-out)`    |
+| Toast enter     | dispatch   | Slide in from right     | 200ms    | `var(--ease-out)`    |
+| Toast exit      | dismiss    | Opacity fade            | 150ms    | `var(--ease-in)`     |
+| Skeleton pulse  | loading    | Opacity 0.3↔1.0        | 1500ms   | `var(--ease-in-out)` |
+| Success check   | completion | Scale pulse + color     | 400ms    | `var(--ease-out)`    |
 
 ## Reduced Motion
 
@@ -81,6 +81,6 @@
 ## Implementation Notes
 
 - Use CSS transitions/animations over JS-driven animation where possible
-- Animate only `transform` and `opacity` for GPU-accelerated, layout-thrashing-free motion
+- Prefer animating `transform` and `opacity` for GPU-accelerated, layout-thrashing-free motion. Short `color` / `background-color` transitions remain allowed for immediate state feedback (hover, success) at `--dur-fast` (100ms) or below - they do not trigger layout, and the component table below uses them.
 - Avoid animating `width`, `height`, `top`, `left`, `margin`, `padding`
 - All interactive elements should have visible focus transitions (not just color)

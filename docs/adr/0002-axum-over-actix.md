@@ -31,7 +31,7 @@ use tower_http::{trace::TraceLayer, cors::CorsLayer, compression::CompressionLay
 
 let app = Router::new()
     .route("/health", get(handlers::health))
-    .route("/api/v1/trace/forward/:id", get(handlers::forward_trace))
+    .route("/api/v1/trace/forward/:id", post(handlers::forward_trace))
     .layer(
         ServiceBuilder::new()
             .layer(TraceLayer::new_for_http())
