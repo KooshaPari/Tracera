@@ -93,14 +93,18 @@ jobs:
 
           git fetch --no-tags --depth=1 origin "$base_ref"
 
-          files_arg="$(cd "$GITHUB_WORKSPACE" && git diff --diff-filter=ACMR --name-only FETCH_HEAD HEAD -- '*.md' '*.yml' '*.yaml' '*.json' '*.jsonc' '*.mdx')"
+          # -z + core.quotepath=off: without them a path containing a non-ASCII
+          # character comes back C-quoted (a "..." wrapper around a mangled
+          # byte string), Prettier then receives a path that does not exist and
+          # fails with "No files matching the pattern were found" even though
+          # every matched file is correctly formatted. Hit by an absorbed
+          # Grapheon doc whose name contains an arrow (2026-11-30).
+          mapfile -d '' -t files < <(cd "$GITHUB_WORKSPACE" && git -c core.quotepath=off diff --diff-filter=ACMR --name-only -z FETCH_HEAD HEAD -- '*.md' '*.yml' '*.yaml' '*.json' '*.jsonc' '*.mdx')
 
-          if [ -z "$files_arg" ]; then
+          if [ "${#files[@]}" -eq 0 ]; then
             echo "No changed Prettier-supported files to check."
             exit 0
           fi
-
-          mapfile -t files <<<"$files_arg"
 
           ignore_args=()
           if [ -f .prettierignore ]; then
