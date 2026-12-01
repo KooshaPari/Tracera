@@ -61,7 +61,6 @@ jobs:
               - 'crates/**'
               - '**/*.rs'
               - 'rust-toolchain.toml'
-              - '!docs/absorbed/**'
             python:
               - 'pyproject.toml'
               - 'uv.lock'
@@ -69,12 +68,10 @@ jobs:
               - 'setup.py'
               - 'setup.cfg'
               - '**/*.py'
-              - '!docs/absorbed/**'
             go:
               - 'go.mod'
               - 'go.sum'
               - '**/*.go'
-              - '!docs/absorbed/**'
             typescript:
               - 'package.json'
               - 'package-lock.json'
@@ -86,7 +83,6 @@ jobs:
               - '**/*.tsx'
               - '**/*.js'
               - '**/*.jsx'
-              - '!docs/absorbed/**'
             infra:
               - 'Dockerfile*'
               - 'docker-compose*.yml'
