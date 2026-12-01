@@ -89,17 +89,20 @@ jobs:
               - 'crates/**'
               - '**/*.rs'
               - 'rust-toolchain.toml'
+              - '!docs/absorbed/**'
             python:
               - 'crates/tracera-py-sdk/**'
               - '**/pyproject.toml'
               - '**/uv.lock'
               - '**/requirements*.txt'
               - '**/*.py'
+              - '!docs/absorbed/**'
             go:
               - 'crates/tracera-go-cli/**'
               - '**/go.mod'
               - '**/go.sum'
               - '**/*.go'
+              - '!docs/absorbed/**'
             typescript:
               - 'frontend/**'
               - 'package.json'
@@ -110,10 +113,12 @@ jobs:
               - '**/*.jsx'
               - '**/*.mjs'
               - '**/*.cjs'
+              - '!docs/absorbed/**'
             shell:
               - '**/*.sh'
               - '**/*.bash'
               - 'scripts/**'
+              - '!docs/absorbed/**'
             workflow:
               - '.github/**'
               - 'lefthook.yml'
