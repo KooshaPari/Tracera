@@ -156,7 +156,7 @@
   "devDependencies": {
     "@axe-core/react": "^4.14.1",
     "@percy/playwright": "^1.0.10",
-    "@playwright/test": "^1.65.1",
+    "@playwright/test": "^1.65.2",
     "@rollup/plugin-commonjs": "^29.0.0",
     "@storybook/addon-a11y": "10.6.9",
     "@storybook/addon-coverage": "3.0.2",
