@@ -105,7 +105,7 @@
     "@tracertm/ui": "workspace:*",
     "@trpc/client": "^10.45.2",
     "@trpc/react-query": "^11.28.5",
-    "@trpc/server": "^10.45.2",
+    "@trpc/server": "^11.36.3",
     "@types/rbush": "^4.0.0",
     "@workos-inc/authkit-react": "^0.16.3",
     "@xyflow/react": "^13.0.2",
