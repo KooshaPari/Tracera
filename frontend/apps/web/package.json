@@ -191,7 +191,7 @@
     "axe-core": "^4.11.0",
     "axe-playwright": "^2.2.2",
     "babel-plugin-react-compiler": "^1.0.0",
-    "chromatic": "^18.14.3",
+    "chromatic": "^19.0.1",
     "comlink": "^4.4.2",
     "graphql": "^17.1.0",
     "happy-dom": "^21.0.4",
