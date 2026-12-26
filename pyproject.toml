@@ -57,4 +57,4 @@ norecursedirs = ["crates", ".*", "build", "dist"]
 # source. Observation directories can repeat a module basename, which mypy
 # rejects as a duplicate module. Their integrity is enforced by
 # scripts/verify_evidence_hashes.py rather than by type checking.
-exclude = ["^crates/", "^docs/state/"]
+exclude = ["^crates/", "^docs/state/", "^docs/absorbed/"]

@@ -140,3 +140,10 @@ htmlcov/
 # `python3 scripts/verify_evidence_hashes.py`.
 docs/state/**
 docs/audit/readiness/**
+
+# Absorbed predecessor content (2026-11-30). These are archived snapshots of
+# another repository's tree, kept byte-faithful so they can be compared against
+# the absorbed refs under refs/absorbed/*. A formatting pass would rewrite the
+# snapshot and destroy that comparison; the absorbed refs are the attestation.
+docs/absorbed/**
+docs/absorption/**
