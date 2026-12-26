@@ -1,0 +1,35 @@
+name: Python dependency integrity
+
+on:
+  pull_request:
+    paths:
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".github/workflows/python-dependency-integrity.yml"
+  push:
+    branches: [main]
+    paths:
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".github/workflows/python-dependency-integrity.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  lock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - name: Require authoritative dependency sources
+        run: test -s pyproject.toml && test -s uv.lock
+      - name: Verify lock consistency
+        run: uv lock --check
+      - name: Install locked runtime dependencies
+        run: uv sync --locked --no-dev
+      - name: Verify patched MCP runtime
+        run: uv run --locked python -c 'import mcp; print(mcp.__version__)'

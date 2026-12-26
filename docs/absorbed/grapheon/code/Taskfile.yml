@@ -1,0 +1,151 @@
+# Taskfile for Grapheon
+#
+# Polyglot-compatible task runner for the claims-graph service.
+# Mirrors justfile recipes for systems where `just` isn't installed but
+# `go-task` is. Handles build, test, lint, deploy (launchd on Tailscale).
+
+version: '3'
+
+vars:
+  BIN: target/release/grapheon-server
+  DEPLOY_BIN: ~/CodeProjects/Phenotype/Data/grapheon/grapheon-server
+  PLIST: ~/Library/LaunchAgents/com.phenotype.grapheon.plist
+  SERVICE_LABEL: gui/{{.USER_ID}}/com.phenotype.grapheon
+
+tasks:
+  default:
+    desc: List all available tasks
+    cmds:
+      - task --list
+
+  env:
+    desc: Print environment + live service status
+    cmds:
+      - rustc --version || true
+      - cargo --version || true
+      - bash -lc "launchctl list 2>&1 | grep grapheon || echo '(not loaded)'"
+
+  status:
+    desc: Show live endpoints + counts
+    cmds:
+      - curl -sS -m 3 http://127.0.0.1:8080/health || echo "service down"
+      - bash -lc "curl -sS -m 3 http://127.0.0.1:8080/evidence | python3 -c 'import json,sys; d=json.load(sys.stdin); print(f\"count={d.get(\"count\",0)}\")' 2>&1 || echo 'service down'"
+
+  fetch:
+    desc: Fetch dependencies
+    cmds:
+      - cargo fetch
+
+  build:
+    desc: Build all crates (debug)
+    cmds:
+      - cargo build --workspace
+
+  build-release:
+    desc: Build release binary grapheon-server
+    cmds:
+      - cargo build --release --bin grapheon-server
+
+  build-all:
+    desc: Build all 3 binaries release (server, edge, mcp)
+    cmds:
+      - cargo build --release --workspace
+
+  clean:
+    desc: Clean build artifacts + caches
+    cmds:
+      - cargo clean
+      - rm -rf frontend/.cache frontend/dist
+
+  test:
+    desc: Run all workspace tests
+    cmds:
+      - cargo test --workspace
+
+  lint:
+    desc: Run clippy
+    cmds:
+      - cargo clippy --workspace --all-targets -- -D warnings
+
+  format:
+    desc: Check formatting
+    cmds:
+      - cargo fmt --check
+
+  format-fix:
+    desc: Auto-fix formatting
+    cmds:
+      - cargo fmt
+
+  dev:
+    desc: "Run server dev mode (127.0.0.1:8080)"
+    env:
+      DATABASE_URL: sqlite:///tmp/grapheon-dev.db
+      GRAPHEON_BIND_ADDR: 127.0.0.1:8080
+      RUST_LOG: info
+    cmds:
+      - cargo run --bin grapheon-server
+
+  install:
+    desc: Install release binary to deployment location
+    deps: [build-release]
+    cmds:
+      - 'mkdir -p ~/CodeProjects/Phenotype/Data/grapheon'
+      - ' cp {{.BIN}} {{.DEPLOY_BIN}}'
+      - ' chmod +x {{.DEPLOY_BIN}}'
+      - ' echo "Installed: {{.DEPLOY_BIN}}"'
+
+  deploy:
+    desc: Install + reload the launchd service
+    deps: [install]
+    cmds:
+      - ' launchctl bootout gui/{{.USER_ID}}/com.phenotype.grapheon 2>&1 || true'
+      - sleep 1
+      - ' launchctl bootstrap gui/{{.USER_ID}} {{.PLIST}}'
+      - sleep 2
+      - task: status
+
+  restart:
+    desc: Restart the running service (no rebuild)
+    cmds:
+      - ' launchctl kickstart -k gui/{{.USER_ID}}/com.phenotype.grapheon 2>&1'
+      - sleep 2
+      - task: status
+
+  stop:
+    desc: Stop the launchd service
+    cmds:
+      - ' launchctl bootout gui/{{.USER_ID}}/com.phenotype.grapheon 2>&1 || true'
+      - echo "Stopped."
+
+  live-log:
+    desc: Tail the live service logs
+    cmds:
+      - bash -lc "tail -F ~/Library/Logs/grapheon/grapheon-stdout.log ~/Library/Logs/grapheon/grapheon-stderr.log"
+
+  live-stdout:
+    desc: Tail stdout only
+    cmds:
+      - bash -lc "tail -F ~/Library/Logs/grapheon/grapheon-stdout.log"
+
+  live-stderr:
+    desc: Tail stderr only
+    cmds:
+      - bash -lc "tail -F ~/Library/Logs/grapheon/grapheon-stderr.log"
+
+  curl:
+    desc: curl request against the live service (just curl /path)
+    cmds:
+      - ' curl -sS -m 5 http://127.0.0.1:8080{{.PATH}}'
+
+  migrate-db:
+    desc: Migrate tracera.db → grapheon.db (one-shot, idempotent)
+    cmds:
+      - bash -lc "if [ -f ~/CodeProjects/Phenotype/Data/tracera/tracera.db ] && [ ! -f ~/CodeProjects/Phenotype/Data/grapheon/grapheon.db ]; then mkdir -p ~/CodeProjects/Phenotype/Data/grapheon && cp ~/CodeProjects/Phenotype/Data/tracera/tracera.db ~/CodeProjects/Phenotype/Data/grapheon/grapheon.db && echo 'Migrated tracera.db → grapheon.db'; elif [ -f ~/CodeProjects/Phenotype/Data/grapheon/grapheon.db ]; then echo 'grapheon.db already exists; skipping.'; else echo 'No tracera.db to migrate; create via deploy.'; fi"
+
+  grade-all:
+    desc: "Full quality gate: lint + format + test"
+    cmds:
+      - task: lint
+      - task: format
+      - task: test
