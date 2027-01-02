@@ -69,7 +69,7 @@
     "test:contracts:coverage": "bun run test:contracts && cd ../../../tests/contracts && ./scripts/generate-coverage-report.sh"
   },
   "dependencies": {
-    "@axe-core/playwright": "^4.11.0",
+    "@axe-core/playwright": "^4.14.1",
     "@dnd-kit/core": "^6.3.1",
     "@dnd-kit/sortable": "^10.0.0",
     "@hookform/resolvers": "^7.0.22",
