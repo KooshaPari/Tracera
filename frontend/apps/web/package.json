@@ -203,7 +203,7 @@
     "playwright-lighthouse": "^4.0.0",
     "redocly": "^1.0.0",
     "sharp": "^0.35.6",
-    "storybook": "10.6.9",
+    "storybook": "11.0.7",
     "svgo": "^4.1.0",
     "swagger-ui-dist": "^5.36.0",
     "tailwindcss": "^4.3.5",
